@@ -249,6 +249,53 @@ def check_localized_page(lang, route):
     if re.search(r'<meta\s+name=["\']robots["\']\s+content=["\'][^"\']*noindex', source, re.I):
         fail(f"{path}: indexable page contains noindex")
 
+    # Every localized page must use the same six-item primary navigation.
+    header_match = re.search(r"<header\\b.*?</header>", source, flags=re.I | re.S)
+    if header_match is None:
+        fail(f"{path}: missing site header")
+    else:
+        header = header_match.group(0)
+        nav_match = re.search(r"<nav\\b[^>]*>(.*?)</nav>", header, flags=re.I | re.S)
+        if nav_match is None:
+            fail(f"{path}: missing primary navigation")
+        else:
+            nav_links = re.findall(r"<a\\b([^>]*)href=[\\"']([^\\"']+)[\\"'][^>]*>", nav_match.group(1), flags=re.I | re.S)
+            expected_nav = [
+                f"/{lang}/",
+                f"/{lang}/projects/",
+                f"/{lang}/publications/",
+                f"/{lang}/blog/",
+                f"/{lang}/about/",
+                f"/{lang}/archive/",
+            ]
+            nav_hrefs = [href for _, href in nav_links]
+            if nav_hrefs != expected_nav:
+                fail(f"{path}: primary navigation should contain all six links in order; found {nav_hrefs}")
+            active_hrefs = [href for attrs, href in nav_links if re.search(r"aria-current=[\\"']page[\\"']", attrs, flags=re.I)]
+            expected_active = (
+                f"/{lang}/" if route == "/" else
+                f"/{lang}/projects/" if route.startswith("/projects/") else
+                f"/{lang}/publications/" if route.startswith("/publications/") else
+                f"/{lang}/blog/" if route.startswith("/blog/") else
+                f"/{lang}/about/" if route == "/about/" else
+                f"/{lang}/archive/" if route == "/archive/" else None
+            )
+            if active_hrefs != ([expected_active] if expected_active else []):
+                fail(f"{path}: incorrect active navigation item; expected {expected_active}, found {active_hrefs}")
+
+        controls_match = re.search(r'<div class="header-controls">(.*?)</div></header>', header, flags=re.I | re.S)
+        if controls_match is None:
+            fail(f"{path}: missing header controls")
+        else:
+            controls = controls_match.group(1)
+            for other in LANGS:
+                if f'href="/{other}{route}"' not in controls:
+                    fail(f"{path}: missing {other.upper()} language switcher")
+            if 'class="theme-toggle"' not in controls:
+                fail(f"{path}: missing theme toggle control")
+        if 'src="/theme.js"' not in source:
+            fail(f"{path}: missing theme controller script")
+
     expected_og_type = (
         "profile" if route == "/about/" else
         "article" if (route.startswith("/blog/") and route != "/blog/") or route in (
