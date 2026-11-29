@@ -93,11 +93,6 @@ person = {
         'https://orcid.org/0009-0004-7615-4978',
         'https://github.com/Kasem-Adra',
         'https://www.linkedin.com/in/kasem-adra/',
-        'https://qassem.net/',
-        'https://x.com/QassemAdra',
-        'https://www.facebook.com/Qassem',
-        'https://www.instagram.com/qassemadra/',
-        'https://www.threads.com/@qassemadra',
     ],
     'affiliation': {
         '@type': 'Organization',
@@ -122,10 +117,21 @@ person = {
 }
 
 
-results_pdf = '/files/aco-llm-results.pdf'
-results_pdf_target = Path('dist' + results_pdf)
+results_pdf_legacy = '/files/aco-llm-results.pdf'
+results_pdf = '/en/publications/aco-llm-results/aco-llm-results.pdf'
+results_pdf_target = Path('dist' + results_pdf_legacy)
 results_pdf_target.parent.mkdir(parents=True, exist_ok=True)
 results_pdf_target.write_bytes(b64decode(Path('_publications/aco-llm-results.pdf.b64').read_text(encoding='ascii')))
+results_pdf_public_target = Path('dist' + results_pdf)
+results_pdf_public_target.parent.mkdir(parents=True, exist_ok=True)
+results_pdf_public_target.write_bytes(results_pdf_target.read_bytes())
+
+protocol_pdf_legacy = Path('dist/files/aco-llm-v1.7.pdf')
+protocol_pdf_public_target = Path('dist' + publication['pdf'])
+if not protocol_pdf_legacy.is_file():
+    raise FileNotFoundError(f'Missing source publication PDF: {protocol_pdf_legacy}')
+protocol_pdf_public_target.parent.mkdir(parents=True, exist_ok=True)
+protocol_pdf_public_target.write_bytes(protocol_pdf_legacy.read_bytes())
 hero_b64 = Path('_posts/assets/local-ai-agent-reliability-hero.webp.b64')
 hero_parts = (
     [hero_b64, Path('_posts/assets/local-ai-agent-reliability-hero-part-02.b64')]
@@ -146,7 +152,7 @@ def row(category, title, description, url, lang='en'):
 projects = row('PROJECT', 'A local AI assistant for Arabic', 'An on-device assistant for text, speech, and tool use.', project)
 research = row('RESEARCH', 'ACO‑LLM', 'A protocol for testing how local models check and repair their work.', paper)
 blog = row('FEATURED ARTICLE', 'Can We Trust a Local AI Assistant?', 'An evidence-based guide to local AI, agent reliability, verification, and ACO-LLM.', article) + row('RESEARCH NOTE', 'How do we verify an assistant’s work?', 'A small example of checking outcomes independently of the model.', note) + row('ART & DESIGN', 'حين تصبح الحروف رسمة', 'ملاحظة عن تصميم التوقيع الحروفي للموقع.', arabic, lang='ar')
-profile = '<div class="profiles"><a href="https://github.com/Kasem-Adra">GitHub</a><a href="https://github.com/QassemAi">Qassem projects</a><a href="https://orcid.org/0009-0004-7615-4978">ORCID</a><a href="https://www.linkedin.com/in/kasem-adra/">LinkedIn</a><a href="https://x.com/QassemAdra">X</a><a href="https://www.instagram.com/qassemadra/">Instagram</a><a href="https://qassem.net/">Qassem.net</a><a href="https://zenodo.org/records/24488951">Zenodo</a></div>'
+profile = '<div class="profiles"><a href="https://github.com/Kasem-Adra">GitHub</a><a href="https://github.com/QassemAi">Qassem projects</a><a href="https://orcid.org/0009-0004-7615-4978">ORCID</a><a href="https://www.linkedin.com/in/kasem-adra/">LinkedIn</a><a href="https://zenodo.org/records/24488951">Zenodo</a></div>'
 
 def page(route, title, section, main):
     navigation = ''.join(f'<a href="{url}"'+(' aria-current="page"' if tab==section else '')+f'>{tab}</a>' for tab,url in nav.items())
@@ -315,6 +321,7 @@ def localize_pages():
         for lang in labels:
             head, body = base.split('<body>', 1)
             if lang != 'en':
+                head = re.sub(r'<meta name="citation_[^"]+" content="[^"]*">', '', head, flags=re.I)
                 glossary = dict(zip(source_strings, translations[lang], strict=True))
                 for original, translated in sorted(glossary.items(), key=lambda pair: -len(pair[0])):
                     body = body.replace(f'>{original}<', f'>{translated}<')
@@ -430,7 +437,7 @@ def localize_pages():
             contact_link = f'<a href="mailto:hello@kasemadra.com">{contact_label}</a>'
             body = body.replace('>Zenodo</a></div>', '>Zenodo</a>' + contact_link + '</div>')
             if path == results.PATH:
-                body = body.replace('<main></main>', '<main>' + results.render(lang).replace(results.J['pdf'], results_pdf) + '</main>')
+                body = body.replace('<main></main>', '<main>' + results.render(lang).replace(results.J['pdf'], origin + results_pdf) + '</main>')
                 related_labels = {'ar': 'قراءة تحليلية مرتبطة', 'en': 'Related analysis', 'fr': 'Analyse associée'}
                 related_titles = {
                     'ar': 'هل يمكن الوثوق بمساعد ذكاء اصطناعي محلي؟',
@@ -481,8 +488,8 @@ def localize_pages():
                     'fr': ('Kasem Adra (قاسم عدرا) étudie en tant que chercheur indépendant comment les assistants d’IA locaux vérifient l’exécution des tâches et corrigent leurs erreurs. L’étude ACO-LLM évalue ces mécanismes sur des tâches en arabe et en anglais, avec un seul modèle local et des outils simulés.', 'Protocole de recherche', 'Article de résultats', 'Texte intégral'),
                 }[lang]
                 works = (
-                    (protocol_label, paper, publication['doi'], publication['pdf']),
-                    (results_label, results.PATH, '10.5281/zenodo.24549236', results_pdf),
+                    (protocol_label, paper, publication['doi'], origin + publication['pdf']),
+                    (results_label, results.PATH, '10.5281/zenodo.24549236', origin + results_pdf),
                 )
                 links = ''.join(
                     f'<li><a href="{locale_path(lang, route)}">{label}</a> · '
@@ -543,7 +550,8 @@ def localize_pages():
             rendered = head.replace('</head>', f'{alternates}</head>') + '<body>' + body
             output.write_text(rendered, encoding='utf-8')
             if lang == 'en':
-                Path(f'dist{path}index.html').write_text(rendered, encoding='utf-8')
+                alias_rendered = re.sub(r'<meta name="citation_[^"]+" content="[^"]*">', '', rendered, flags=re.I)
+                Path(f'dist{path}index.html').write_text(alias_rendered, encoding='utf-8')
 
 localize_pages()
 
