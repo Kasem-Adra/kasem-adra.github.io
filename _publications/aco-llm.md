@@ -3,5 +3,5 @@ title: "Adaptive Cognitive Orchestration for Resource-Constrained Local Language
 author: "Kasem Adra"
 publication_date: "2026/11/24"
 doi: "10.5281/zenodo.24488951"
-pdf: "/files/aco-llm-v1.7.pdf"
+pdf: "/en/publications/aco-llm/aco-llm-v1.7.pdf"
 ---
