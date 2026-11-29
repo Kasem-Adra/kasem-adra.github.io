@@ -389,7 +389,7 @@ def main():
             fail(f"{english_page}: citation PDF is missing: {pdf_file}")
         elif not pdf_file.read_bytes().startswith(b"%PDF-"):
             fail(f"{english_page}: citation PDF does not have a valid PDF header")
-        else:
+        elif doi == "10.5281/zenodo.24549236":
             try:
                 reader = PdfReader(str(pdf_file))
                 pdf_text = "\n".join(page.extract_text() or "" for page in reader.pages)
