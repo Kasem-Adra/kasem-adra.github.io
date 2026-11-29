@@ -72,12 +72,17 @@ def generate(output_path):
         ),
         "Title": ParagraphStyle(
             "PaperTitle", parent=base["Title"], fontName="Helvetica-Bold",
-            fontSize=19, leading=23, alignment=TA_LEFT,
-            textColor=colors.HexColor("#172326"), spaceAfter=9,
+            fontSize=24, leading=28, alignment=TA_LEFT,
+            textColor=colors.HexColor("#172326"), spaceAfter=10,
+        ),
+        "Author": ParagraphStyle(
+            "Author", parent=base["Normal"], fontName="Helvetica",
+            fontSize=16, leading=19, textColor=colors.HexColor("#172326"),
+            spaceAfter=4,
         ),
         "Byline": ParagraphStyle(
             "Byline", parent=base["Normal"], fontName="Helvetica",
-            fontSize=9, leading=13, textColor=colors.HexColor("#46565B"),
+            fontSize=8.5, leading=11, textColor=colors.HexColor("#46565B"),
             spaceAfter=3,
         ),
         "Heading": ParagraphStyle(
@@ -136,14 +141,16 @@ def generate(output_path):
 
     story = []
     story.append(_paragraph("ACO-LLM  /  HELD-OUT EVALUATION", styles["Kicker"]))
-    story.append(_paragraph(TITLE, styles["Title"]))
-    story.append(_paragraph("Kasem Adra · Independent researcher, France", styles["Byline"]))
+    story.append(_paragraph(TITLE.replace("\\u2011", "-"), styles["Title"]))
+    story.append(_paragraph("Kasem Adra", styles["Author"]))
+    story.append(_paragraph("Independent researcher, France", styles["Byline"]))
     story.append(_paragraph(
         f'ORCID: <link href="{ORCID}" color="#26383D">{ORCID}</link>  ·  '
         f'Preprint DOI: <link href="https://doi.org/{DOI}" color="#26383D">{DOI}</link>',
         styles["Byline"],
     ))
-    story.append(_paragraph("Revised manuscript draft · 29 November 2026", styles["Small"]))
+    story.append(_paragraph("29 November 2026", styles["Small"]))
+    story.append(_paragraph("Preprint · not peer reviewed · revised manuscript draft", styles["Small"]))
     story.append(Spacer(1, 5))
 
     story.append(_paragraph("Abstract", styles["Heading"]))
