@@ -25,7 +25,7 @@ T = {
 'en': dict(dir='ltr', title='ACO‑LLM evaluation results · Kasem Adra',
  desc='ACO‑LLM evaluation: {delta} percentage points in task success over a fixed-path reference arm, with simulated tools and one local model. Preprint.',
  h1='ACO‑LLM: evaluation results', badge='RESULTS PREPRINT · NOT PEER REVIEWED',
- lead='Summary of the evaluation designed in the <a href="../aco-llm/">protocol</a>. The authoritative source is the <a href="{rec}">results preprint on Zenodo</a> (<a href="{pdf}">PDF</a>).',
+ lead='Summary of the evaluation designed in the <a href="../aco-llm/">protocol</a> [1]. The authoritative source is the <a href="{rec}">results preprint on Zenodo</a> (<a href="{pdf}">PDF</a>).',
  summary_title='In plain terms',
  summary='The primary estimate gives each of the 96 base tasks equal weight: arm D exceeded arm B by {dpp} percentage points. The pooled raw episode rates differ by {gap} points because tool tasks were run in three conditions and therefore contribute three times as many episodes as reasoning tasks. The test used one local model and simulated tools; it does not establish the same gain for other models or real services.',
  hmain='Main estimate',
@@ -46,7 +46,7 @@ T = {
 'ar': dict(dir='rtl', title='نتائج تقييم ACO‑LLM · قاسم عدرا',
  desc='تقييم ACO‑LLM: رفع معدل نجاح المهام بمقدار {delta} نقطة مئوية مقارنة بذراع مرجعية ذات مسار ثابت، باستخدام أدوات محاكاة ونموذج محلي واحد. ورقة أولية.',
  h1='ACO‑LLM: نتائج التقييم', badge='ورقة نتائج أولية · غير محكّمة',
- lead='ملخّص للتقييم الذي صُمّم في <a href="../aco-llm/">البروتوكول</a>. المصدر المعتمد هو <a href="{rec}">ورقة النتائج الأولية على Zenodo</a> (<a href="{pdf}">PDF</a>).',
+ lead='ملخّص للتقييم الذي صُمّم في <a href="../aco-llm/">البروتوكول</a> [1]. المصدر المعتمد هو <a href="{rec}">ورقة النتائج الأولية على Zenodo</a> (<a href="{pdf}">PDF</a>).',
  summary_title='بعبارة مبسطة',
  summary='يعطي التقدير الرئيسي كل واحدة من المهام الأساسية الـ96 وزناً متساوياً؛ وبهذا المقياس تفوقت الذراع D على B بمقدار {dpp} نقطة مئوية. أما الفرق بين المعدلين الخامّين المجمّعين للحلقات فيبلغ {gap} نقطة، لأن مهام الأدوات شُغّلت في ثلاث حالات، فأسهمت بثلاثة أضعاف عدد الحلقات مقارنة بمهام الاستدلال. استخدم الاختبار نموذجاً محلياً واحداً وأدوات محاكاة؛ ولا يثبت تحقق التحسن نفسه مع نماذج أخرى أو خدمات حقيقية.',
  hmain='التقدير الرئيسي',
@@ -67,7 +67,7 @@ T = {
 'fr': dict(dir='ltr', title='Résultats de l’évaluation ACO‑LLM · Kasem Adra',
  desc='Évaluation d’ACO‑LLM : {delta} points de pourcentage de réussite par rapport à un bras de référence utilisant un routage fixe avec accès aux outils, avec des outils simulés et un seul modèle local. Prépublication.',
  h1='ACO‑LLM : résultats de l’évaluation', badge='PRÉPUBLICATION DES RÉSULTATS · NON ÉVALUÉE PAR LES PAIRS',
- lead='Résumé de l’évaluation conçue dans le <a href="../aco-llm/">protocole</a>. La source de référence est la <a href="{rec}">prépublication des résultats sur Zenodo</a> (<a href="{pdf}">PDF</a>).',
+ lead='Résumé de l’évaluation conçue dans le <a href="../aco-llm/">protocole</a> [1]. La source de référence est la <a href="{rec}">prépublication des résultats sur Zenodo</a> (<a href="{pdf}">PDF</a>).',
  summary_title='En termes simples',
  summary='L’estimation principale donne le même poids à chacune des 96 tâches de base : le bras D a dépassé le bras B de {dpp} points de pourcentage. L’écart entre les taux bruts regroupant tous les épisodes est de {gap} points, car les tâches avec outils ont été exécutées dans trois conditions et contribuent donc trois fois plus d’épisodes que les tâches de raisonnement. Le test a utilisé un seul modèle local et des outils simulés ; il ne démontre pas le même gain avec d’autres modèles ou des services réels.',
  hmain='Estimation principale',
@@ -117,6 +117,12 @@ def render(lang):
         'ar': ('الاقتباس', 'النتائج', 'افتح صفحة النتائج'),
         'fr': ('Citation', 'Résultats', 'Consulter la page des résultats'),
     }
+    references_title = {'en': 'References', 'ar': 'المراجع', 'fr': 'Références'}[lang]
+    protocol_reference = (
+        '<li>Adra, K. (2026). <cite>Adaptive Cognitive Orchestration for Resource-Constrained Local Language Models (ACO-LLM): '
+        'A Contract-Driven Research Protocol with Formal Guarantees and Reference Implementation</cite> (Version 1.7). '
+        'Zenodo. <a href="https://doi.org/10.5281/zenodo.24488951">https://doi.org/10.5281/zenodo.24488951</a></li>'
+    )
     headers = ''.join(f'<th scope="col">{label}</th>' for label in t['th'])
     rows = ''
     for label, key in zip(t['rows'], ('c1', 'c2', 'c3', 'c4')):
@@ -132,7 +138,7 @@ def render(lang):
         f'<h2>{t["hraw"]}</h2><div class="results-table" tabindex="0" role="region" aria-label="{t["hraw"]}">'
         f'<table><thead><tr>{headers}</tr></thead><tbody>{rows}</tbody></table></div><p>{fmt("rawnote")}</p>'
         f'<h2>{t["hsil"]}</h2><p>{fmt("sil")}</p><h2>{t["hdes"]}</h2><p>{fmt("des")}</p><p>{fmt("arms")}</p>'
-        f'<h2>{t["hlim"]}</h2><ul>{limits}</ul><h2>{labels[lang][0]}</h2>'
+        f'<h2>{t["hlim"]}</h2><ul>{limits}</ul><h2>{references_title}</h2><ol>{protocol_reference}</ol><h2>{labels[lang][0]}</h2>'
         f'<p lang="en" dir="ltr">Adra, K. (2026). <cite>{TITLE}</cite> [Preprint]. Zenodo. '
         f'<a href="https://doi.org/{DOI}">{DOI}</a></p></div>'
     )
