@@ -68,7 +68,7 @@ ORGANIZATION = {
 
 UI = {
     "en": {
-        "home": "Home", "projects": "Projects", "research": "Research", "writing": "Writing",
+        "home": "Home", "projects": "Projects", "research": "Research", "writing": "Blog",
         "about": "About", "archive": "Research archive", "contact": "Contact",
         "archive_title": "Research and project index",
         "archive_desc": "A structured index of Kasem Adra’s research publications, projects and writing, with links to original records.",
@@ -89,7 +89,7 @@ UI = {
         "footer": "Official website of Kasem Adra",
     },
     "ar": {
-        "home": "الرئيسية", "projects": "المشاريع", "research": "الأبحاث", "writing": "الكتابات",
+        "home": "الرئيسية", "projects": "المشاريع", "research": "الأبحاث", "writing": "المدونة",
         "about": "عني", "archive": "الأرشيف البحثي", "contact": "تواصل",
         "archive_title": "فهرس الأبحاث والمشاريع",
         "archive_desc": "فهرس منظم لمنشورات قاسم عدرا البحثية ومشاريعه وكتاباته، مع روابط إلى السجلات والصفحات الأصلية.",
@@ -110,7 +110,7 @@ UI = {
         "footer": "الموقع الرسمي لقاسم عدرا",
     },
     "fr": {
-        "home": "Accueil", "projects": "Projets", "research": "Recherche", "writing": "Écrits",
+        "home": "Accueil", "projects": "Projets", "research": "Recherche", "writing": "Blog",
         "about": "À propos", "archive": "Archives de recherche", "contact": "Contact",
         "archive_title": "Index des recherches et des projets",
         "archive_desc": "Un index structuré des publications de recherche, projets et écrits de Kasem Adra, avec des liens vers les références originales.",
