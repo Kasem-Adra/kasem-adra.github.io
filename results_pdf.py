@@ -140,11 +140,10 @@ def generate(output_path):
     )
 
     story = []
-    story.append(_paragraph("ACO-LLM  /  HELD-OUT EVALUATION", styles["Kicker"]))
     story.append(_paragraph(TITLE.replace("‑", "-"), styles["Title"]))
     story.append(_paragraph("Kasem Adra", styles["Author"]))
     story.append(_paragraph("Independent researcher, France", styles["Byline"]))
-    story.append(_paragraph(
+    story.append(Paragraph(
         f'ORCID: <link href="{ORCID}" color="#26383D">{ORCID}</link>  ·  '
         f'Preprint DOI: <link href="https://doi.org/{DOI}" color="#26383D">{DOI}</link>',
         styles["Byline"],
