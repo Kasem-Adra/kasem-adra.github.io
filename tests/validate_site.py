@@ -278,7 +278,7 @@ def check_localized_page(lang, route):
             }[lang]
             nav_labels = [
                 re.sub(r"<[^>]+>", "", label).strip()
-                for label in re.findall(r'<a\\b[^>]*href="[^"]+"[^>]*>(.*?)</a>', nav_match.group(1), flags=re.I | re.S)
+                for label in re.findall(r'<a\b[^>]*href="[^"]+"[^>]*>(.*?)</a>', nav_match.group(1), flags=re.I | re.S)
             ]
             if nav_labels != expected_labels:
                 fail(f"{path}: primary navigation labels are inconsistent: {nav_labels}")
