@@ -89,6 +89,57 @@ T = {
 
 DOI = '10.5281/zenodo.24549236'
 TITLE = 'Adaptive Cognitive Orchestration for Local Language Models: A Held-Out Evaluation of Structural Verification and Repair'
+ABSTRACTS = {
+    'en': (
+        "We evaluated Adaptive Cognitive Orchestration for Resource-Constrained Local Language "
+        "Models (ACO-LLM) with a fixed local Gemma model on 96 held-out base tasks. The six-arm "
+        "design comprised 8,064 episodes across Arabic and English, three repetitions, and clean, "
+        "explicit-error, or silent no-op conditions where applicable. Against the fixed-route "
+        "reference arm (B), the contract-routed policy with mandatory structural verification and "
+        "bounded repair (D) improved independent scorer success by 20.83 percentage points under "
+        "equal base-task weighting (95% stratified cluster-bootstrap interval 18.23 to 23.44). "
+        "Under silent faults, D succeeded in 363/384 episodes and B in 0/384. The two "
+        "routing-specific contrasts had intervals spanning zero. Across all episodes, D averaged "
+        "2.279 seconds and 49.83 generated tokens, compared with 2.096 seconds and 44.57 tokens "
+        "for B. Structural verification accepted 198 episodes that failed the independent scorer "
+        "across the gated arms. The results characterize performance on this benchmark with "
+        "simulated tools and one local model."
+    ),
+    'ar': (
+        "قيّمنا منهجية Adaptive Cognitive Orchestration for Resource-Constrained Local Language "
+        "Models (ACO-LLM) باستخدام نموذج Gemma محلي ثابت على 96 مهمة أساسية محجوبة عن التدريب. "
+        "تضمن التصميم ست أذرع و8,064 حلقة تنفيذ بالعربية والإنجليزية، مع ثلاثة تكرارات، وفي "
+        "ظروف نظيفة أو أخطاء صريحة أو إخفاقات صامتة من نوع عدم تنفيذ الإجراء، بحسب نوع المهمة. "
+        "وبالمقارنة مع الذراع المرجعية ذات المسار الثابت (B)، رفعت سياسة التوجيه بعقد المهمة "
+        "والتحقق البنيوي الإلزامي والإصلاح المحدود (D) نجاح المقيّم المستقل بمقدار 20.83 نقطة "
+        "مئوية عند إعطاء المهام الأساسية أوزاناً متساوية (فاصل إعادة معاينة عنقودية طبقي بنسبة "
+        "95%: من 18.23 إلى 23.44). عند الأعطال الصامتة، نجحت D في 363 من 384 حلقة، مقابل "
+        "صفر من 384 للذراع B. وشملت المقارنتان الخاصتان بالتوجيه فواصل ثقة تتضمن الصفر. وفي "
+        "جميع الحلقات، بلغ متوسط زمن D مقدار 2.279 ثانية ومتوسط الرموز المولّدة 49.83، مقارنة "
+        "بـ2.096 ثانية و44.57 رمزاً للذراع B. وقَبِل التحقق البنيوي 198 حلقة أخفقت وفق المقيّم "
+        "المستقل عبر الأذرع التي استخدمت بوابة التحقق. وتصف النتائج الأداء على هذا المعيار "
+        "باستخدام أدوات محاكاة ونموذج محلي واحد."
+    ),
+    'fr': (
+        "Nous avons évalué Adaptive Cognitive Orchestration for Resource-Constrained Local "
+        "Language Models (ACO-LLM) avec un modèle Gemma local fixe sur 96 tâches de base "
+        "réservées à l’évaluation. Le plan à six bras comprenait 8 064 épisodes en arabe et en "
+        "anglais, trois répétitions et, selon les tâches, des conditions propres, d’erreur explicite "
+        "ou de non-exécution silencieuse. Par rapport au bras de référence à routage fixe (B), "
+        "la politique fondée sur un contrat de tâche, avec vérification structurelle obligatoire "
+        "et réparation limitée (D), a amélioré la réussite mesurée par l’évaluateur indépendant "
+        "de 20,83 points de pourcentage avec une pondération égale des tâches de base "
+        "(intervalle bootstrap en grappes stratifié à 95 % : 18,23 à 23,44). En présence de "
+        "pannes silencieuses, D a réussi 363 épisodes sur 384, contre 0 sur 384 pour B. Les "
+        "deux contrastes propres au routage avaient des intervalles incluant zéro. Sur l’ensemble "
+        "des épisodes, D a affiché une durée moyenne de 2,279 secondes et 49,83 jetons générés, "
+        "contre 2,096 secondes et 44,57 jetons pour B. La vérification structurelle a accepté "
+        "198 épisodes qui ont échoué selon l’évaluateur indépendant dans les bras soumis au "
+        "contrôle. Ces résultats caractérisent les performances sur ce benchmark avec des outils "
+        "simulés et un seul modèle local."
+    ),
+}
+
 PATH = '/publications/aco-llm-results/'
 
 
@@ -130,9 +181,11 @@ def render(lang):
         unit = ' ' + t['pp'] if key in ('c1', 'c2') else ''
         rows += f'<tr><th scope="row">{label}</th><td>{b}</td><td>{d}</td><td>{delta}{unit}</td></tr>'
     limits = ''.join(f'<li>{item.format(**values)}</li>' for item in t['lim'])
+    abstract_title = {'en': 'Abstract', 'ar': 'الملخص', 'fr': 'Résumé'}[lang]
+    abstract = f'<h2>{abstract_title}</h2><p lang="{lang}" dir="{t["dir"]}">{ABSTRACTS[lang]}</p>'
     return (
         f'<div class="subpage"><h1>{t["h1"]}</h1><p class="label">{t["badge"]}</p><p>{fmt("lead")}</p>'
-        f'<h2>{t["summary_title"]}</h2><p>{fmt("summary")}</p>'
+        f'{abstract}<h2>{t["summary_title"]}</h2><p>{fmt("summary")}</p>'
         f'<h2>{t["hmain"]}</h2><p>{fmt("main")}</p><p>{fmt("method")}</p>'
         f'<h2>{VERIFICATION_EXAMPLE[lang][0]}</h2><p>{VERIFICATION_EXAMPLE[lang][1]}</p>'
         f'<h2>{t["hraw"]}</h2><div class="results-table" tabindex="0" role="region" aria-label="{t["hraw"]}">'
