@@ -250,16 +250,16 @@ def check_localized_page(lang, route):
         fail(f"{path}: indexable page contains noindex")
 
     # Every localized page must use the same six-item primary navigation.
-    header_match = re.search(r"<header\\b.*?</header>", source, flags=re.I | re.S)
+    header_match = re.search(r"<header\b.*?</header>", source, flags=re.I | re.S)
     if header_match is None:
         fail(f"{path}: missing site header")
     else:
         header = header_match.group(0)
-        nav_match = re.search(r"<nav\\b[^>]*>(.*?)</nav>", header, flags=re.I | re.S)
+        nav_match = re.search(r"<nav\b[^>]*>(.*?)</nav>", header, flags=re.I | re.S)
         if nav_match is None:
             fail(f"{path}: missing primary navigation")
         else:
-            nav_links = re.findall(r"<a\\b([^>]*)href=[\\"']([^\\"']+)[\\"'][^>]*>", nav_match.group(1), flags=re.I | re.S)
+            nav_links = re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*>', nav_match.group(1), flags=re.I | re.S)
             expected_nav = [
                 f"/{lang}/",
                 f"/{lang}/projects/",
@@ -268,10 +268,10 @@ def check_localized_page(lang, route):
                 f"/{lang}/about/",
                 f"/{lang}/archive/",
             ]
-            nav_hrefs = [href for _, href in nav_links]
+            nav_hrefs = nav_links
             if nav_hrefs != expected_nav:
                 fail(f"{path}: primary navigation should contain all six links in order; found {nav_hrefs}")
-            active_hrefs = [href for attrs, href in nav_links if re.search(r"aria-current=[\\"']page[\\"']", attrs, flags=re.I)]
+            active_hrefs = re.findall(r'<a\b(?=[^>]*aria-current="page")[^>]*href="([^"]+)"', nav_match.group(1), flags=re.I | re.S)
             expected_active = (
                 f"/{lang}/" if route == "/" else
                 f"/{lang}/projects/" if route.startswith("/projects/") else
