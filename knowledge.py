@@ -132,7 +132,7 @@ UI = {
     }
 }
 
-def nav(lang):
+def nav(lang, route):
     u = UI[lang]
     links = [
         (u["home"], f"/{lang}/"),
@@ -142,7 +142,11 @@ def nav(lang):
         (u["about"], f"/{lang}/about/"),
         (u["archive"], f"/{lang}/archive/")
     ]
-    return "".join(f'<a href="{href}">{escape(label)}</a>' for label, href in links)
+    current_href = f"/{lang}{route}"
+    return "".join(
+        f'<a href="{href}"' + (' aria-current="page"' if href == current_href else '') + f'>{escape(label)}</a>'
+        for label, href in links
+    )
 
 def language_switcher(lang, route):
     return '<div class="languages">' + "".join(
@@ -160,6 +164,8 @@ def shell_page(dist, lang, route, title, description, main, public_build):
         for other in LANGS
     ) + f'<link rel="alternate" hreflang="x-default" href="{ORIGIN}/">'
     og_image = f'<meta property="og:image" content="{ORIGIN}/assets/kasem-adra-portrait.jpg">'
+    theme_label = {"en": "Dark mode", "ar": "الوضع الداكن", "fr": "Mode sombre"}[lang]
+    theme_button = f'<button class="theme-toggle" type="button" aria-label="{theme_label}" aria-pressed="false" hidden><span aria-hidden="true"></span></button>'
     head = f'''<!doctype html>
 <html lang="{lang}" dir="{direction}">
 <head>
@@ -180,11 +186,12 @@ def shell_page(dist, lang, route, title, description, main, public_build):
 <meta property="og:locale" content="{'ar_SY' if lang == 'ar' else 'fr_FR' if lang == 'fr' else 'en_US'}">
 {og_image}
 <meta name="twitter:card" content="summary_large_image">
+<script src="/theme.js"></script>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <div class="shell">
-<header><a class="wordmark" href="/{lang}/">Kasem Adra</a><nav aria-label="Main navigation">{nav(lang)}</nav><div class="header-controls">{language_switcher(lang, route)}</div></header>
+<header><a class="wordmark" href="/{lang}/">Kasem Adra</a><nav aria-label="Main navigation">{nav(lang, route)}</nav><div class="header-controls">{language_switcher(lang, route)}{theme_button}</div></header>
 <main><div class="subpage" dir="{direction}">{main}</div></main>
 <footer><span>{escape(u["footer"])}</span><div class="profiles"><a href="{GITHUB}">GitHub</a><a href="{GITHUB_PROJECTS}">Qassem projects</a><a href="{ORCID}">ORCID</a><a href="{LINKEDIN}">LinkedIn</a></div></footer>
 </div>
@@ -557,11 +564,16 @@ def enrich_existing_pages(dist, public_build):
             if route == "/" and lang == "en":
                 canonical = ORIGIN + "/en/"
             doc = meta_replace(doc,r'<link rel="canonical" href="[^"]*">',f'<link rel="canonical" href="{canonical}">')
-        # Keep the archive discoverable from every page through a normal crawlable anchor.
+        # Keep the archive in the primary header navigation on every localized page.
+        # Check the header navigation only: profile pages also link to the archive in their body.
         archive_label = UI[lang]["archive"]
         archive_href = f"/{lang}/archive/"
-        if archive_href not in doc:
-            doc = doc.replace("</nav>", f'<a href="{archive_href}">{escape(archive_label)}</a></nav>',1)
+        header_nav = re.search(r'(<header\b[^>]*>.*?<nav\b[^>]*>)(.*?)(</nav>)', doc, flags=re.I | re.S)
+        if header_nav is None:
+            raise RuntimeError("Could not locate the primary header navigation on " + str(file))
+        if archive_href not in header_nav.group(2):
+            insertion = f'<a href="{archive_href}">{escape(archive_label)}</a>'
+            doc = doc[:header_nav.end(2)] + insertion + doc[header_nav.end(2):]
         # Add social metadata without duplicating existing properties.
         og_type = (
             "profile" if route == "/about/" else
