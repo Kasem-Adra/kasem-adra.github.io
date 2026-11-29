@@ -293,6 +293,54 @@ def main():
         for route in ROUTES:
             check_localized_page(lang, route)
 
+    # Google Scholar: each English abstract must point to a PDF in the same directory.
+    scholar_records = (
+        (
+            "/publications/aco-llm/",
+            "Adaptive Cognitive Orchestration for Resource-Constrained Local Language Models (ACO-LLM): A Contract-Driven Research Protocol with Formal Guarantees and Reference Implementation",
+            "2026/11/24",
+            "10.5281/zenodo.24488951",
+            "/en/publications/aco-llm/aco-llm-v1.7.pdf",
+        ),
+        (
+            "/publications/aco-llm-results/",
+            "Adaptive Cognitive Orchestration for Local Language Models: A Held-Out Evaluation of Structural Verification and Repair",
+            "2026/11/26",
+            "10.5281/zenodo.24549236",
+            "/en/publications/aco-llm-results/aco-llm-results.pdf",
+        ),
+    )
+    for route, title, publication_date, doi, pdf_path in scholar_records:
+        english_page = page_path("en", route)
+        _, parser = parse_page(english_page)
+        expected_metadata = {
+            "citation_title": title,
+            "citation_author": "Kasem Adra",
+            "citation_publication_date": publication_date,
+            "citation_doi": doi,
+            "citation_pdf_url": ORIGIN + pdf_path,
+        }
+        for key, expected in expected_metadata.items():
+            if parser.meta.get(key) != [expected]:
+                fail(f"{english_page}: Google Scholar metadata {key} should be {expected!r}, found {parser.meta.get(key)}")
+        pdf_file = ROOT / pdf_path.lstrip("/")
+        if pdf_file.parent != english_page.parent:
+            fail(f"{english_page}: citation PDF must be in the same directory as its abstract page")
+        if not pdf_file.is_file():
+            fail(f"{english_page}: citation PDF is missing: {pdf_file}")
+        elif not pdf_file.read_bytes().startswith(b"%PDF-"):
+            fail(f"{english_page}: citation PDF does not have a valid PDF header")
+        for lang in ("ar", "fr"):
+            localized_page = page_path(lang, route)
+            _, localized_parser = parse_page(localized_page)
+            if any(key.startswith("citation_") for key in localized_parser.meta):
+                fail(f"{localized_page}: translated page must not duplicate English Google Scholar citation metadata")
+        alias_page = ROOT / route.strip("/") / "index.html"
+        if alias_page.is_file():
+            _, alias_parser = parse_page(alias_page)
+            if any(key.startswith("citation_") for key in alias_parser.meta):
+                fail(f"{alias_page}: English alias must not duplicate canonical Google Scholar citation metadata")
+
     # Root language selector and its author/site entity graph.
     root_path = ROOT / "index.html"
     if root_path.is_file():
@@ -350,14 +398,18 @@ def main():
                 "https://orcid.org/0009-0004-7615-4978",
                 "https://github.com/Kasem-Adra",
                 "https://www.linkedin.com/in/kasem-adra/",
+            ):
+                if identifier not in same_as:
+                    fail(f"Person entity is missing sameAs identifier: {identifier}")
+            for identifier in (
                 "https://qassem.net/",
                 "https://x.com/QassemAdra",
                 "https://www.facebook.com/Qassem",
                 "https://www.instagram.com/qassemadra/",
                 "https://www.threads.com/@qassemadra",
             ):
-                if identifier not in same_as:
-                    fail(f"Person entity is missing sameAs identifier: {identifier}")
+                if identifier in same_as:
+                    fail(f"Person entity must not treat a company or personal social account as an author identity: {identifier}")
             if "https://github.com/QassemAi" in same_as:
                 fail("QassemAi is an organization and must not appear in the Person sameAs list")
             if person.get("affiliation", {}).get("@id") != ORIGIN + "/#qassem-ai":
@@ -374,14 +426,23 @@ def main():
             if person.get("name") != "Kasem Adra":
                 fail("Person entity must use Kasem Adra as the canonical name")
         for lang, expected_links in {
-            "en": ("https://github.com/QassemAi", "https://www.facebook.com/Qassem", "https://www.instagram.com/qassemadra/", "https://www.threads.com/@qassemadra"),
-            "ar": ("https://github.com/QassemAi", "https://www.facebook.com/Qassem", "https://www.instagram.com/qassemadra/", "https://www.threads.com/@qassemadra"),
-            "fr": ("https://github.com/QassemAi", "https://www.facebook.com/Qassem", "https://www.instagram.com/qassemadra/", "https://www.threads.com/@qassemadra"),
+            "en": ("https://github.com/QassemAi",),
+            "ar": ("https://github.com/QassemAi",),
+            "fr": ("https://github.com/QassemAi",),
         }.items():
             profile = page_path(lang, "/about/").read_text(encoding="utf-8")
             for link in expected_links:
                 if f'href="{link}"' not in profile:
-                    fail(f"{lang}: author profile is missing verified identity link {link}")
+                    fail(f"{lang}: author profile is missing the QassemAi projects-organization link")
+            for forbidden_link in (
+                "https://qassem.net/",
+                "https://x.com/QassemAdra",
+                "https://www.facebook.com/Qassem",
+                "https://www.instagram.com/qassemadra/",
+                "https://www.threads.com/@qassemadra",
+            ):
+                if f'href="{forbidden_link}"' in profile:
+                    fail(f"{lang}: personal social account or separate company domain must not appear as a personal profile link: {forbidden_link}")
         if website is not None and website.get("alternateName") != ["قاسم عدرا"]:
             fail("WebSite entity must use the canonical site name and Arabic alternate name only")
 
@@ -402,14 +463,18 @@ def main():
                 "https://orcid.org/0009-0004-7615-4978",
                 "https://github.com/Kasem-Adra",
                 "https://www.linkedin.com/in/kasem-adra/",
+            ):
+                if identifier not in profile_person.get("sameAs", []):
+                    fail(f"{lang}: Person entity in ProfilePage graph is missing sameAs identifier {identifier}")
+            for identifier in (
                 "https://qassem.net/",
                 "https://x.com/QassemAdra",
                 "https://www.facebook.com/Qassem",
                 "https://www.instagram.com/qassemadra/",
                 "https://www.threads.com/@qassemadra",
             ):
-                if identifier not in profile_person.get("sameAs", []):
-                    fail(f"{lang}: Person entity in ProfilePage graph is missing sameAs identifier {identifier}")
+                if identifier in profile_person.get("sameAs", []):
+                    fail(f"{lang}: Person entity must not include a personal social account or separate company domain in sameAs: {identifier}")
             if "https://github.com/QassemAi" in profile_person.get("sameAs", []):
                 fail(f"{lang}: QassemAi organization must not be listed as a Person sameAs URL")
             profile_org = next((x for x in about_nodes if x.get("@type") == "Organization" and x.get("@id") == ORIGIN + "/#qassem-ai"), None)
