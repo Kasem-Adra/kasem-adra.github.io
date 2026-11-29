@@ -392,7 +392,7 @@ def main():
         else:
             try:
                 reader = PdfReader(str(pdf_file))
-                pdf_text = "\\n".join(page.extract_text() or "" for page in reader.pages)
+                pdf_text = "\n".join(page.extract_text() or "" for page in reader.pages)
                 required_pdf_text = (
                     "Abstract",
                     "20.83",
