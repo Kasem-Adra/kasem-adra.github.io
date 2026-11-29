@@ -302,7 +302,7 @@ biographies = {
 
 
 about = '/about/'
-page(about, 'About', 'Home', '')
+page(about, 'About', 'About', '')
 page(results.PATH, 'ACO‑LLM results', 'Research', '')
 page(article, 'Can We Trust a Local AI Assistant?', 'Blog', '')
 
@@ -506,7 +506,7 @@ def localize_pages():
                 'ar': ('عني', 'عضو في الجمعية الوطنية للذكاء الاصطناعي (ANIA)، فرنسا.'),
                 'fr': ('À propos', 'Membre de l’Association nationale de l’intelligence artificielle (ANIA).'),
             }[lang]
-            about_link = f'<a href="{locale_path(lang, about)}">{about_title}</a>'
+            about_link = f'<a href="{locale_path(lang, about)}"' + (' aria-current="page"' if path == about else '') + f'>{about_title}</a>'
             body = body.replace('</nav></header>', about_link + '</nav></header>', 1)
             if path == about:
                 *bio, portrait_alt = biographies[lang]
