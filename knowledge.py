@@ -568,7 +568,7 @@ def enrich_existing_pages(dist, public_build):
         # Check the header navigation only: profile pages also link to the archive in their body.
         archive_label = UI[lang]["archive"]
         archive_href = f"/{lang}/archive/"
-        header_nav = re.search(r'(<header\\b[^>]*>.*?<nav\\b[^>]*>)(.*?)(</nav>)', doc, flags=re.I | re.S)
+        header_nav = re.search(r'(<header\b[^>]*>.*?<nav\b[^>]*>)(.*?)(</nav>)', doc, flags=re.I | re.S)
         if header_nav is None:
             raise RuntimeError("Could not locate the primary header navigation on " + str(file))
         if archive_href not in header_nav.group(2):
