@@ -141,7 +141,7 @@ def generate(output_path):
 
     story = []
     story.append(_paragraph("ACO-LLM  /  HELD-OUT EVALUATION", styles["Kicker"]))
-    story.append(_paragraph(TITLE.replace("\\u2011", "-"), styles["Title"]))
+    story.append(_paragraph(TITLE.replace("‑", "-"), styles["Title"]))
     story.append(_paragraph("Kasem Adra", styles["Author"]))
     story.append(_paragraph("Independent researcher, France", styles["Byline"]))
     story.append(_paragraph(
