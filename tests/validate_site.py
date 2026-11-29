@@ -271,6 +271,17 @@ def check_localized_page(lang, route):
             nav_hrefs = nav_links
             if nav_hrefs != expected_nav:
                 fail(f"{path}: primary navigation should contain all six links in order; found {nav_hrefs}")
+            expected_labels = {
+                "en": ["Home", "Projects", "Research", "Blog", "About", "Research archive"],
+                "ar": ["الرئيسية", "المشاريع", "الأبحاث", "المدونة", "عني", "الأرشيف البحثي"],
+                "fr": ["Accueil", "Projets", "Recherche", "Blog", "À propos", "Archives de recherche"],
+            }[lang]
+            nav_labels = [
+                re.sub(r"<[^>]+>", "", label).strip()
+                for label in re.findall(r'<a\\b[^>]*href="[^"]+"[^>]*>(.*?)</a>', nav_match.group(1), flags=re.I | re.S)
+            ]
+            if nav_labels != expected_labels:
+                fail(f"{path}: primary navigation labels are inconsistent: {nav_labels}")
             active_hrefs = re.findall(r'<a\b(?=[^>]*aria-current="page")[^>]*href="([^"]+)"', nav_match.group(1), flags=re.I | re.S)
             expected_active = (
                 f"/{lang}/" if route == "/" else
