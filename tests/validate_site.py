@@ -703,7 +703,7 @@ def main():
         if hashlib.sha256(hero_bytes).hexdigest() != expected_hash:
             fail("Featured-article hero image hash mismatch")
 
-    # Robots and XML sitemap must expose exactly the intended 37 canonical URLs.
+    # Robots and XML sitemap must expose exactly the intended 34 canonical URLs.
     robots_path = ROOT / "robots.txt"
     if not robots_path.is_file():
         fail("Missing robots.txt")
@@ -728,8 +728,8 @@ def main():
             locs = [node.findtext("sm:loc", namespaces=ns) for node in url_nodes]
             expected_locs = {ORIGIN + "/"}
             expected_locs.update(ORIGIN + f"/{lang}" + route for lang in LANGS for route in ROUTES)
-            if len(url_nodes) != 37 or set(locs) != expected_locs or len(set(locs)) != len(locs):
-                fail(f"Sitemap must contain exactly the 37 intended URLs; found {len(url_nodes)}")
+            if len(url_nodes) != 34 or set(locs) != expected_locs or len(set(locs)) != len(locs):
+                fail(f"Sitemap must contain exactly the 34 intended URLs; found {len(url_nodes)}")
             for node in url_nodes:
                 alternates = {
                     item.attrib.get("hreflang"): item.attrib.get("href")
@@ -756,7 +756,7 @@ def main():
     print(
         "PASS: generated HTML attributes, social metadata, robots directives, "
         "canonical URLs, hreflang, local links, JSON-LD, multilingual profile, "
-        "research archive, featured article, hero image and 37-entry sitemap."
+        "research archive, featured article, hero image and 34-entry sitemap."
     )
 
 
