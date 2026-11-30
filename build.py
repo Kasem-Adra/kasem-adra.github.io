@@ -5,6 +5,7 @@ from xml.etree.ElementTree import Element, SubElement, ElementTree
 from html import escape
 from json import dumps, loads
 from re import sub
+import re
 import results
 import article_render as article_renderer
 
