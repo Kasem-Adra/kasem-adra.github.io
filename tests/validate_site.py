@@ -332,8 +332,8 @@ def check_localized_page(lang, route):
                     fail(f"{path}: missing {other.upper()} language switcher")
             if 'class="theme-toggle"' not in controls:
                 fail(f"{path}: missing theme toggle control")
-        if 'src="/theme.js"' not in source:
-            fail(f"{path}: missing theme controller script")
+        if '<script defer src="/theme.js"></script>' not in source:
+            fail(f"{path}: theme controller must be deferred to avoid blocking HTML parsing")
 
     expected_og_type = (
         "profile" if route == "/about/" else
