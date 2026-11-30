@@ -505,8 +505,19 @@ def main():
             fail("WebSite entity must use the canonical site name and Arabic alternate name only")
 
     # Encyclopedic profile, research archive and featured article.
+    education_markers = {
+        "en": "BSc in Computer Science and Artificial Intelligence",
+        "ar": "بكالوريوس في علوم الحاسوب والذكاء الاصطناعي",
+        "fr": "BSc en informatique et intelligence artificielle",
+    }
     for lang in LANGS:
         about = page_path(lang, "/about/").read_text(encoding="utf-8")
+        home = page_path(lang, "/").read_text(encoding="utf-8")
+        marker = education_markers[lang]
+        if marker not in about:
+            fail(f"{lang}: author profile must state the completed BSc in Computer Science and Artificial Intelligence")
+        if marker not in home:
+            fail(f"{lang}: localized homepage must state the completed BSc in Computer Science and Artificial Intelligence")
         about_nodes = flatten_schemas(parse_page(page_path(lang, "/about/"))[1])
         profile_schema = next((x for x in about_nodes if x.get("@type") == "ProfilePage" and x.get("mainEntity", {}).get("@id") == ORIGIN + "/#person"), None)
         if profile_schema is None:
