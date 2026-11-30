@@ -509,7 +509,7 @@ def enrich_existing_pages(dist, public_build):
                     "education_text":"MBA (Master of Business Administration); Master in Digital Marketing and Analytics; current studies in computer science and artificial intelligence.",
                     "research_text":"His independent research examines how local language models and AI agents can select tools, verify their outputs and recover from observable failures. The ACO-LLM protocol and its held-out evaluation are separate research records; the results paper is a preprint and has not been peer reviewed.",
                     "projects_text":"Selected work includes a local AI assistant designed to support Arabic text and speech, alongside data-science projects involving launch data and financial datasets.",
-                                        "interests_text":"He also explores Arabic calligraphy and visual design, including the calligraphic signature used on this website."
+                                        "interests_text":"Alongside his work in technology and research, he has a particular passion for Arabic calligraphy."
                 },
                 "ar": {
                     "bio":"السيرة","contents":"المحتويات","facts":"بطاقة تعريفية","name":"الاسم","occupation":"الصفة","occupation_value":"باحث مستقل في الذكاء الاصطناعي","origin":"الأصل","origin_value":"بانياس، سوريا","location":"الإقامة","location_value":"فرنسا","education":"التعليم","research":"الأبحاث والمنشورات","projects":"المشاريع","writing":"الكتابات","writing_link":"عرض جميع الكتابات","featured_article":"هل يمكن الوثوق بمساعد ذكاء اصطناعي محلي؟ — مقالة موثقة عن موثوقية المساعدات المحلية","interests":"اهتمامات أخرى","identifiers":"المعرّفات العامة","protocol_link":"بروتوكول ACO-LLM البحثي","results_link":"نتائج تقييم ACO-LLM","projects_link":"عرض المشاريع المختارة","preprint":"ورقة أولية",
@@ -517,7 +517,7 @@ def enrich_existing_pages(dist, public_build):
                     "education_text":"ماجستير إدارة الأعمال (MBA)، وماجستير التسويق الرقمي وتحليل البيانات، مع متابعة دراسة علوم الحاسوب والذكاء الاصطناعي.",
                     "research_text":"تتناول أبحاثه المستقلة كيفية اختيار النماذج اللغوية المحلية والوكلاء الأذكياء للأدوات، والتحقق من مخرجاتها، والتعافي من الإخفاقات القابلة للرصد. بروتوكول ACO-LLM وورقة نتائج تقييمه سجلان بحثيان منفصلان؛ وورقة النتائج أولية وغير محكّمة.",
                     "projects_text":"تشمل أعماله مساعد ذكاء اصطناعي محليًا يدعم النص والصوت العربيين، إلى جانب مشاريع في علم البيانات تتناول بيانات إطلاق الصواريخ والبيانات المالية.",
-                                        "interests_text":"يهتم أيضًا بالرسم والخط العربي والتصميم البصري، ومن ذلك التوقيع الحروفي المستخدم في هذا الموقع."
+                                        "interests_text":"إلى جانب اهتمامي بالتقنية والبحث، أجد في الخط العربي شغفاً خاصاً."
                 },
                 "fr": {
                     "bio":"Biographie","contents":"Sommaire","facts":"Profil en bref","name":"Nom","occupation":"Fonction","occupation_value":"Chercheur indépendant en IA","origin":"Origine","origin_value":"Baniyas, Syrie","location":"Résidence","location_value":"France","education":"Formation","research":"Recherche et publications","projects":"Projets","writing":"Écrits","writing_link":"Voir tous les écrits","featured_article":"Peut-on faire confiance à un assistant IA local ? — Article documenté sur la fiabilité des assistants locaux","interests":"Autres intérêts","identifiers":"Identifiants publics","protocol_link":"Protocole de recherche ACO-LLM","results_link":"Résultats de l’évaluation ACO-LLM","projects_link":"Voir les projets sélectionnés","preprint":"prépublication",
@@ -525,7 +525,7 @@ def enrich_existing_pages(dist, public_build):
                     "education_text":"MBA (Master of Business Administration), master en marketing numérique et analyse de données ; études en cours en informatique et intelligence artificielle.",
                     "research_text":"Ses recherches indépendantes portent sur la manière dont les modèles de langage locaux et les agents IA sélectionnent des outils, vérifient leurs résultats et récupèrent après des défaillances observables. Le protocole ACO-LLM et sa prépublication de résultats constituent deux références distinctes ; cette dernière n’a pas été évaluée par les pairs.",
                     "projects_text":"Ses projets comprennent un assistant IA local prenant en charge le texte et la voix en arabe, ainsi que des travaux en science des données portant sur les données de lancement spatial et les données financières.",
-                                        "interests_text":"Il s’intéresse également au dessin, à la calligraphie arabe et au design visuel, notamment à la signature calligraphique de ce site."
+                                        "interests_text":"Parallèlement à mon intérêt pour la technologie et la recherche, la calligraphie arabe me passionne particulièrement."
                 }
             }[lang]
             if 'id="profile-facts"' not in doc:
