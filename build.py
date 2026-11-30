@@ -215,8 +215,6 @@ for route, title, section, content in [
     (project, 'A local AI assistant for Arabic','Projects','<p>An experiment in running an assistant on-device with Arabic text and speech. It combines a local language model with tools for carrying out tasks.</p><p><a href="https://github.com/Kasem-Adra">GitHub profile</a></p>'),
     (paper, 'ACO‑LLM','Research',f'<p class="label">RESEARCH PROTOCOL · 2026</p><p>{paper_title}</p><p>The protocol describes a comparison of different ways to route tasks, verify their results, and repair failures under limited computing resources.</p><p><a href="{doi}">Open the protocol on Zenodo</a></p>'),
     (note, 'How do we verify an assistant’s work?','Blog','<p>If an assistant is asked to create a file, we can test the result by inspecting the file and its contents directly. This is one way to evaluate a task independently of the model’s own judgment.</p>'),
-    # retired calligraphy article removed
-    (arabic, 'حين تصبح الحروف رسمة','Blog',f'<p>في هذا التكوين، تمنح امتدادات الحروف الاسم شكله. ويتفرّع الخط الأحمر على طرفه إلى نقطتين صغيرتين تلمّحان إلى التقنية.</p><img class="article-logo" src="{logo}" alt="توقيع قاسم عدرا بالخط العربي" width="1254" height="1254">'),
 ]:
     attrs = ' lang="ar" dir="rtl"' if route == arabic else ''
     page(route, title, section, f'<div class="subpage"{attrs}><h1>{title}</h1>{content}</div>')
