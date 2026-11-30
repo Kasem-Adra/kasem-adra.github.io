@@ -423,7 +423,7 @@ def route_for_file(file, dist):
 def enrich_existing_pages(dist, public_build):
     descriptions = {
         "/": {
-            "en":("Kasem Adra | Independent AI Researcher","Official profile of Kasem Adra: independent AI research in local assistants, ACO-LLM publications, projects and writing."),
+            "en":("Kasem Adra | Official Website","Official multilingual website of Kasem Adra, with research publications, projects, biography and writing in English, Arabic and French."),
             "ar":("قاسم عدرا | باحث مستقل في الذكاء الاصطناعي","الملف الرسمي لقاسم عدرا: أبحاث الذكاء الاصطناعي المحلي، منشورات ACO-LLM، المشاريع والكتابات."),
             "fr":("Kasem Adra | Chercheur indépendant en IA","Profil officiel de Kasem Adra : recherche sur les assistants IA locaux, publications ACO-LLM, projets et écrits.")
         },
@@ -463,9 +463,9 @@ def enrich_existing_pages(dist, public_build):
             "fr":("Écrits de Kasem Adra | Articles et notes de recherche","Articles et notes de recherche de Kasem Adra sur les assistants IA locaux, la vérification des tâches, la fiabilité des outils et ACO-LLM.")
         },
         "/blog/checking-work/":{
-            "en":("How to Verify an AI Assistant’s Work: A Practical Guide | Kasem Adra","A practical guide to checking files, values and tool outcomes independently of an AI assistant’s completion claim, including silent failures and validation limits."),
+            "en":("Verify an AI Assistant’s Work | Kasem Adra","How to check files, values and tool outcomes independently of an AI assistant, including silent failures and validation limits."),
             "ar":("كيف نتحقّق من عمل المساعد الذكي؟ دليل عملي | قاسم عدرا","دليل عملي للتحقق من الملفات والقيم ونتائج الأدوات بصورة مستقلة، مع شرح الأعطال الصامتة وحدود الفحص البنيوي."),
-            "fr":("Comment vérifier le travail d’un assistant IA ? Guide pratique | Kasem Adra","Guide pratique pour vérifier les fichiers, les valeurs et les résultats des outils indépendamment de l’assistant, avec les pannes silencieuses et les limites des contrôles.")
+            "fr":("Vérifier le travail d’un assistant IA | Kasem Adra","Comment vérifier les fichiers, les valeurs et les résultats d’un assistant IA, y compris les pannes silencieuses et les limites des contrôles.")
         },
         "/blog/local-ai-agent-reliability/":{
             "en":("Can We Trust a Local AI Assistant? | Kasem Adra","An evidence-based guide to local AI, agent reliability, silent tool failures, independent verification and the ACO-LLM evaluation."),
