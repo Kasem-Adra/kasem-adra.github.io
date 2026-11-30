@@ -533,7 +533,7 @@ def enrich_existing_pages(dist, public_build):
                 # Older localized biography templates may contain an empty writing heading.
                 # Ensure every language exposes the featured article and the complete writing index.
                 featured_href = f"/{lang}/blog/local-ai-agent-reliability/"
-                if featured_href not in doc:
+                if profile_titles["featured_article"] not in doc:
                     writing_content = (
                         f'<p><a href="{featured_href}">{profile_titles["featured_article"]}</a></p>'
                         f'<p><a href="/{lang}/blog/">{profile_titles["writing_link"]}</a></p>'
