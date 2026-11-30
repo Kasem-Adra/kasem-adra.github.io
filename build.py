@@ -148,7 +148,7 @@ research = row('RESEARCH', 'ACO‑LLM', 'A protocol for testing how local models
 blog = row('FEATURED ARTICLE', 'Can We Trust a Local AI Assistant?', 'An evidence-based guide to local AI, agent reliability, verification, and ACO-LLM.', article) + row('RESEARCH NOTE', 'How do we verify an assistant’s work?', 'A small example of checking outcomes independently of the model.', note)
 profile = '<div class="profiles"><a href="https://github.com/Kasem-Adra">GitHub</a><a href="https://orcid.org/0009-0004-7615-4978">ORCID</a><a href="https://www.linkedin.com/in/kasem-adra/">LinkedIn</a><a href="https://zenodo.org/records/24488951">Zenodo</a></div>'
 
-def page(route, title, section, main):
+def page(route, title, section, main, section_heading=None):
     navigation = ''.join(f'<a href="{url}"'+(' aria-current="page"' if tab==section else '')+f'>{tab}</a>' for tab,url in nav.items())
     metadata = ''
     if route == '/':
@@ -199,26 +199,33 @@ def page(route, title, section, main):
                       '@id': f'{origin}/en/publications/#collection',
                       'url': f'{origin}/en/publications/', 'about': {'@id': person['@id']}}
         metadata += '<script type="application/ld+json">' + dumps(collection) + '</script>'
+    page_main = re.sub(
+        r'(<h1\b[^>]*>.*?</h1>)',
+        lambda match: match.group(1) + f'<h2>{escape(section_heading)}</h2>',
+        main,
+        count=1,
+        flags=re.S,
+    ) if section_heading else main
     target = Path('dist'+route+'index.html')
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{robots_meta}<meta name="description" content="Kasem Adra’s portfolio, research, and writing."><title>{title} · Kasem Adra</title>{metadata}<link rel="icon" type="image/png" href="{logo}"><meta property="og:image" content="{origin}/assets/kasem-adra-portrait.jpg"><link rel="stylesheet" href="/style.css"><style>.hero > figure > img {{ transform: scale(.88); }}</style></head>
 <body><div class="shell"><header><a class="wordmark" href="/">Kasem Adra</a><nav aria-label="Main navigation">{navigation}</nav></header>
-<main>{main}</main><footer><span>Kasem Adra</span>{profile}</footer></div></body></html>''', encoding='utf-8')
+<main>{page_main}</main><footer><span>Kasem Adra</span>{profile}</footer></div></body></html>''', encoding='utf-8')
 
 page('/', 'Home', 'Home', f'''<div class="hero"><figure><img width="1254" height="1254" src="{logo}" alt="قاسم عدرا — Arabic calligraphy in black with red flourishes"></figure><div class="intro"><p class="label">INDEPENDENT AI RESEARCHER</p><h1>Kasem Adra</h1><p class="bio">I build AI assistants that run locally and study how they can check their work and correct errors as they complete tasks. I’m based in France and build tools that support Arabic.</p>{profile}</div>
 </div>
 <section><h2>Selected work</h2>{projects}{research}</section><section><h2>Latest writing</h2>{blog}</section>''')
-for route, title, section, content in [
-    ('/projects/', 'Projects','Projects',projects),
-    ('/publications/', 'Research','Research',research),
-    ('/blog/', 'Blog','Blog',blog),
-    (project, 'A local AI assistant for Arabic','Projects','<p>An experiment in running an assistant on-device with Arabic text and speech. It combines a local language model with tools for carrying out tasks.</p><p><a href="https://github.com/Kasem-Adra">GitHub profile</a></p>'),
-    (paper, 'ACO‑LLM','Research',f'<p class="label">RESEARCH PROTOCOL · 2026</p><p>{paper_title}</p><p>The protocol describes a comparison of different ways to route tasks, verify their results, and repair failures under limited computing resources.</p><p><a href="{doi}">Open the protocol on Zenodo</a></p>'),
-    (note, 'How do we verify an assistant’s work?','Blog','<p>If an assistant is asked to create a file, we can test the result by inspecting the file and its contents directly. This is one way to evaluate a task independently of the model’s own judgment.</p>'),
+for route, title, section, content, section_heading in [
+    ('/projects/', 'Projects','Projects',projects,'Selected projects'),
+    ('/publications/', 'Research','Research',research,'Research publications'),
+    ('/blog/', 'Blog','Blog',blog,'Selected writing'),
+    (project, 'A local AI assistant for Arabic','Projects','<p>An experiment in running an assistant on-device with Arabic text and speech. It combines a local language model with tools for carrying out tasks.</p><p><a href="https://github.com/Kasem-Adra">GitHub profile</a></p>',None),
+    (paper, 'ACO‑LLM','Research',f'<p class="label">RESEARCH PROTOCOL · 2026</p><p>{paper_title}</p><p>The protocol describes a comparison of different ways to route tasks, verify their results, and repair failures under limited computing resources.</p><p><a href="{doi}">Open the protocol on Zenodo</a></p>',None),
+    (note, 'How do we verify an assistant’s work?','Blog','<p>If an assistant is asked to create a file, we can test the result by inspecting the file and its contents directly. This is one way to evaluate a task independently of the model’s own judgment.</p>',None),
 ]:
     attrs = ''
-    page(route, title, section, f'<div class="subpage"{attrs}><h1>{title}</h1>{content}</div>')
+    page(route, title, section, f'<div class="subpage"{attrs}><h1>{title}</h1>{content}</div>', section_heading=section_heading)
 
 # Each locale shares the same page structure and keeps stable content paths.
 translations = {
@@ -236,6 +243,7 @@ translations = {
         'عندما يُطلب من المساعد إنشاء ملف، يمكن فحص الملف ومحتواه مباشرة للتحقق من النتيجة. هذه إحدى طرق تقييم المهمة بصورة مستقلة عن حكم النموذج على عمله.',
         'قاسم عدرا بالخط العربي الأسود مع امتدادات حمراء',
         'أبحاث قاسم عدرا ومشاريعه وكتاباته.', 'التنقّل الرئيسي',
+        'المشاريع المختارة', 'المنشورات البحثية', 'كتابات مختارة',
     ],
     'fr': [
         'Accueil', 'Projets', 'Recherche', 'Blog', 'Kasem Adra',
@@ -251,6 +259,7 @@ translations = {
         'Si l’on demande à un assistant de créer un fichier, on peut vérifier directement le fichier et son contenu. C’est une façon d’évaluer la tâche indépendamment du jugement du modèle.',
         'Calligraphie arabe de Kasem Adra en noir et rouge',
         'Recherches, projets et articles de Kasem Adra.', 'Navigation principale',
+        'Projets sélectionnés', 'Publications de recherche', 'Écrits sélectionnés',
     ],
 }
 source_strings = [
@@ -267,6 +276,7 @@ source_strings = [
     'If an assistant is asked to create a file, we can test the result by inspecting the file and its contents directly. This is one way to evaluate a task independently of the model’s own judgment.',
     'قاسم عدرا — Arabic calligraphy in black with red flourishes',
     'Kasem Adra’s portfolio, research, and writing.', 'Main navigation',
+    'Selected projects', 'Research publications', 'Selected writing',
 ]
 
 def locale_path(lang, path):

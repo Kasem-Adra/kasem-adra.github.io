@@ -430,7 +430,7 @@ def enrich_existing_pages(dist, public_build):
         "/about/":{
             "en":("About Kasem Adra | Biography, Research and Public Profiles","Biographical profile of Kasem Adra, independent AI researcher in France: research focus, education, projects, publications and verified public identifiers."),
             "ar":("قاسم عدرا | السيرة والأبحاث والهوية الرقمية","نبذة موثقة عن قاسم عدرا، الباحث المستقل في الذكاء الاصطناعي: مجال البحث والمشاريع والمنشورات والمعرّفات العامة."),
-            "fr":("À propos de Kasem Adra | Parcours, recherche et profils publics","Profil biographique de Kasem Adra, chercheur indépendant en IA en France : recherche, projets, publications et identifiants publics.")
+            "fr":("À propos de Kasem Adra | Biographie et recherche","Profil biographique de Kasem Adra, chercheur indépendant en IA en France : recherche, projets, publications et identifiants publics.")
         },
         "/projects/":{
             "en":("Projects by Kasem Adra","Selected projects by Kasem Adra, including a local Arabic AI assistant and data-science work."),
@@ -448,14 +448,14 @@ def enrich_existing_pages(dist, public_build):
             "fr":("Recherche de Kasem Adra | Publications ACO-LLM","Publications de recherche de Kasem Adra : protocole ACO-LLM et prépublication distincte des résultats.")
         },
         "/publications/aco-llm/":{
-            "en":("ACO-LLM Research Protocol | Kasem Adra | DOI 10.5281/zenodo.24488951","The ACO-LLM research protocol by Kasem Adra: contract-driven routing, structural verification and bounded repair for resource-constrained local language models."),
+            "en":("ACO-LLM Research Protocol | Kasem Adra","The ACO-LLM research protocol by Kasem Adra: contract-driven routing, structural verification and bounded repair for resource-constrained local language models."),
             "ar":("بروتوكول ACO-LLM البحثي | قاسم عدرا","بروتوكول ACO-LLM لقاسم عدرا: توجيه المهام والتحقق البنيوي والإصلاح المحدود للنماذج اللغوية المحلية."),
             "fr":("Protocole de recherche ACO-LLM | Kasem Adra","Protocole ACO-LLM de Kasem Adra : orientation des tâches, vérification structurelle et correction limitée pour les modèles locaux.")
         },
         "/publications/aco-llm-results/":{
             "en":("ACO-LLM Evaluation Results | Kasem Adra | Preprint","Held-out ACO-LLM evaluation results by Kasem Adra. The preprint reports a 20.83 percentage-point primary gain and is not peer reviewed."),
             "ar":("نتائج تقييم ACO-LLM | قاسم عدرا | ورقة أولية","نتائج التقييم المحجوب لـ ACO-LLM بقلم قاسم عدرا؛ تسجل الورقة تحسنًا رئيسيًا قدره 20.83 نقطة مئوية وهي غير محكّمة."),
-            "fr":("Résultats de l’évaluation ACO-LLM | Kasem Adra | Prépublication","Résultats de l’évaluation réservée ACO-LLM par Kasem Adra : gain principal de 20,83 points ; prépublication non évaluée par les pairs.")
+            "fr":("Résultats ACO-LLM | Kasem Adra | Prépublication","Résultats de l’évaluation réservée ACO-LLM par Kasem Adra : gain principal de 20,83 points ; prépublication non évaluée par les pairs.")
         },
         "/blog/":{
             "en":("Writing by Kasem Adra | Articles and Research Notes","Articles and research notes by Kasem Adra on local AI assistants, task verification, tool reliability and ACO-LLM."),
@@ -470,7 +470,7 @@ def enrich_existing_pages(dist, public_build):
         "/blog/local-ai-agent-reliability/":{
             "en":("Can We Trust a Local AI Assistant? | Kasem Adra","An evidence-based guide to local AI, agent reliability, silent tool failures, independent verification and the ACO-LLM evaluation."),
             "ar":("هل يمكن الوثوق بمساعد ذكاء اصطناعي محلي؟ | قاسم عدرا","دليل موثق عن الذكاء الاصطناعي المحلي وموثوقية الوكلاء وفشل الأدوات الصامت والتحقق المستقل ونتائج ACO-LLM."),
-            "fr":("Peut-on faire confiance à un assistant IA local ? | Kasem Adra","Guide documenté sur l’IA locale, la fiabilité des agents, les défaillances silencieuses des outils, la vérification indépendante et l’évaluation ACO-LLM.")
+            "fr":("Un assistant IA local est-il fiable ? | Kasem Adra","Guide documenté sur l’IA locale, la fiabilité des agents, les défaillances silencieuses des outils, la vérification indépendante et l’évaluation ACO-LLM.")
         },
     }
     for file in dist.rglob("index.html"):
@@ -538,12 +538,38 @@ def enrich_existing_pages(dist, public_build):
                     f'<p><a href="/{lang}/blog/">{profile_titles["writing_link"]}</a></p>'
                 )
                 writing_heading = f'<h2>{profile_titles["writing"]}</h2>'
-                writing_match = re.search(re.escape(writing_heading) + r"(?P<body>.*?)(?=<h2\b|</section>)", doc, flags=re.S)
-                if writing_match and profile_titles["featured_article"] not in writing_match.group("body"):
-                    doc = doc[:writing_match.end(0) - len(writing_match.group("body"))] + writing_content + doc[writing_match.end(0) - len(writing_match.group("body")):]
-                elif not writing_match:
-                    writing_section = f'<section id="writing-profile">{writing_heading}{writing_content}</section>'
-                    doc = doc.replace("</div></main>", writing_section + "</div></main>", 1)
+                writing_section = f'<section id="writing-profile">{writing_heading}{writing_content}</section>'
+                existing_section = re.search(
+                    r'<section\b[^>]*id="writing-profile"[^>]*>.*?</section>',
+                    doc,
+                    flags=re.S,
+                )
+                if existing_section:
+                    doc = doc[:existing_section.start()] + writing_section + doc[existing_section.end():]
+                else:
+                    heading_pattern = re.compile(
+                        re.escape(writing_heading) + r'.*?(?=<h2\b|</div>|</main>)',
+                        flags=re.S,
+                    )
+                    if heading_pattern.search(doc):
+                        doc = heading_pattern.sub(writing_section, doc, count=1)
+                    else:
+                        interests_heading = f'<h2>{profile_titles["interests"]}</h2>'
+                        if interests_heading in doc:
+                            doc = doc.replace(interests_heading, writing_section + interests_heading, 1)
+                        else:
+                            doc = doc.replace("</div></main>", writing_section + "</div></main>", 1)
+                verified_section = re.search(
+                    r'<section\b[^>]*id="writing-profile"[^>]*>(.*?)</section>',
+                    doc,
+                    flags=re.S,
+                )
+                if (
+                    not verified_section
+                    or featured_href not in verified_section.group(1)
+                    or f'href="/{lang}/blog/"' not in verified_section.group(1)
+                ):
+                    raise RuntimeError("The biography writing section is incomplete on " + str(file))
             profile_section = {
                 "en": '<section class="profile-identifiers" id="identifiers"><h2>Public identity and research records</h2><p>Public identifiers and author-controlled records help distinguish this profile from people with similar names. They do not replace independent coverage or peer review.</p><ul><li><a href="' + ORCID + '">ORCID iD: 0009-0004-7615-4978</a></li><li><a href="' + LINKEDIN + '">LinkedIn profile</a></li><li><a href="' + GITHUB + '">Primary GitHub profile</a></li><li><a href="' + PROTOCOL_DOI + '">ACO-LLM research protocol (DOI)</a></li><li><a href="' + RESULTS_DOI + '">ACO-LLM evaluation results (preprint DOI)</a></li><li><a href="/en/archive/">Research archive</a></li></ul></section>',
                 "ar": '<section class="profile-identifiers" id="identifiers"><h2>الهوية العامة والسجلات البحثية</h2><p>تساعد المعرّفات والسجلات التي يديرها المؤلف على تمييز هذا الملف عن الأشخاص المتشابهة أسماؤهم، لكنها لا تحل محل التغطية المستقلة أو التحكيم العلمي.</p><ul><li><a href="' + ORCID + '">معرّف ORCID: 0009-0004-7615-4978</a></li><li><a href="' + LINKEDIN + '">الملف المهني على LinkedIn</a></li><li><a href="' + GITHUB + '">ملف GitHub الأساسي</a></li><li><a href="' + PROTOCOL_DOI + '">بروتوكول ACO-LLM البحثي (DOI)</a></li><li><a href="' + RESULTS_DOI + '">نتائج تقييم ACO-LLM (DOI الورقة الأولية)</a></li><li><a href="/ar/archive/">الأرشيف البحثي</a></li></ul></section>',
