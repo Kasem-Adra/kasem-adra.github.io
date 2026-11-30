@@ -524,7 +524,7 @@ def localize_pages():
             theme_label = {'en': 'Dark mode', 'ar': 'الوضع الداكن', 'fr': 'Mode sombre'}[lang]
             theme_button = f'<button class="theme-toggle" type="button" aria-label="{theme_label}" aria-pressed="false" hidden><span aria-hidden="true"></span></button>'
             body = body.replace('</nav></header>', f'</nav><div class="header-controls">{switcher}{theme_button}</div></header>')
-            head = head.replace('<link rel="stylesheet"', '<script src="/theme.js"></script><link rel="stylesheet"', 1)
+            head = head.replace('<link rel="stylesheet"', '<script defer src="/theme.js"></script><link rel="stylesheet"', 1)
             alternates = ''.join(f'<link rel="alternate" hreflang="{other}" href="https://kasemadra.com{locale_path(other, path)}">' for other in labels)
             alternates += f'<link rel="alternate" hreflang="x-default" href="{origin}{locale_path("en", path)}">'
             if public_build:
