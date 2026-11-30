@@ -502,8 +502,17 @@ def main():
                 fail(f"{html_path}: personal website contains forbidden company identity reference: {forbidden}")
 
     # Encyclopedic profile, research archive and featured article.
+    membership_text = {
+        "en": "Member of the National Association for Artificial Intelligence (ANIA) in France.",
+        "ar": "عضو في الجمعية الوطنية للذكاء الاصطناعي (ANIA) في فرنسا.",
+        "fr": "Membre de l’Association nationale de l’intelligence artificielle (ANIA) en France.",
+    }
     for lang in LANGS:
         about = page_path(lang, "/about/").read_text(encoding="utf-8")
+        if membership_text[lang] not in about:
+            fail(f"{lang}: About page must use the approved concise ANIA membership wording")
+        if "Early Onboarder" in about or "25/11/2026" in about:
+            fail(f"{lang}: About page must not add a membership category or date")
         about_nodes = flatten_schemas(parse_page(page_path(lang, "/about/"))[1])
         profile_schema = next((x for x in about_nodes if x.get("@type") == "ProfilePage" and x.get("mainEntity", {}).get("@id") == ORIGIN + "/#person"), None)
         if profile_schema is None:
