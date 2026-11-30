@@ -541,9 +541,31 @@ def localize_pages():
 localize_pages()
 
 import knowledge
-knowledge.build_site(Path('dist'), origin, public_build)
+knowledge.build_site(Path("dist"), origin, public_build)
 
-sitemap_path = Path('dist/sitemap.xml')
+# Ensure the biography writing section has visible content in every locale.
+writing_labels = {
+    "en": ("Writing", "Can We Trust a Local AI Assistant?", "View all writing"),
+    "ar": ("الكتابات", "هل يمكن الوثوق بمساعد ذكاء اصطناعي محلي؟", "عرض جميع الكتابات"),
+    "fr": ("Écrits", "Peut-on faire confiance à un assistant IA local ?", "Voir tous les écrits"),
+}
+for lang, (heading_label, featured_label, index_label) in writing_labels.items():
+    about_file = Path(f"dist/{lang}/about/index.html")
+    if not about_file.is_file():
+        raise FileNotFoundError(f"Missing localized biography page: {about_file}")
+    about_html = about_file.read_text(encoding="utf-8")
+    heading = f"<h2>{heading_label}</h2>"
+    section = re.search(re.escape(heading) + r"(?P<body>.*?)(?=<h2\\b|</section>)", about_html, flags=re.S)
+    if section and featured_label not in section.group("body"):
+        content = (
+            f'<p><a href="/{lang}/blog/local-ai-agent-reliability/">{escape(featured_label)}</a></p>'
+            f'<p><a href="/{lang}/blog/">{escape(index_label)}</a></p>'
+        )
+        insert_at = section.end(0) - len(section.group("body"))
+        about_html = about_html[:insert_at] + content + about_html[insert_at:]
+        about_file.write_text(about_html, encoding="utf-8")
+
+sitemap_path = Path("dist/sitemap.xml")
 if public_build:
     root = Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for path in sorted(path for lang in ('en', 'ar', 'fr') for path in (Path('dist') / lang).rglob('index.html')):
