@@ -468,30 +468,20 @@ def main():
             ):
                 if identifier in same_as:
                     fail(f"Person entity must not treat a company or personal social account as an author identity: {identifier}")
-            if "https://github.com/QassemAi" in same_as:
-                fail("QassemAi is an organization and must not appear in the Person sameAs list")
-            if person.get("affiliation", {}).get("@id") != ORIGIN + "/#qassem-ai":
-                fail("Person entity must link QassemAi through an affiliation relationship")
-            organization = next((x for x in root_nodes if x.get("@type") == "Organization" and x.get("@id") == ORIGIN + "/#qassem-ai"), None)
-            if organization is None:
-                fail("Root page is missing the QassemAi Organization entity")
-            elif organization.get("url") != "https://github.com/QassemAi" or organization.get("sameAs") != ["https://github.com/QassemAi"]:
-                fail("QassemAi Organization entity must identify its GitHub organization URL")
+            if person.get("affiliation") is not None:
+                fail("Personal Person entity must not declare a company affiliation")
+            if any(node.get("@type") == "Organization" for node in root_nodes):
+                fail("Personal website must not publish a QassemAi Organization entity")
             if "قاسم عدرا" not in person.get("alternateName", []):
                 fail("Person entity is missing the Arabic alternate name")
             if "Qassem Adra" not in person.get("alternateName", []):
                 fail("Person entity is missing the documented alternate Latin transliteration")
             if person.get("name") != "Kasem Adra":
                 fail("Person entity must use Kasem Adra as the canonical name")
-        for lang, expected_links in {
-            "en": ("https://github.com/QassemAi",),
-            "ar": ("https://github.com/QassemAi",),
-            "fr": ("https://github.com/QassemAi",),
-        }.items():
+        for lang in LANGS:
             profile = page_path(lang, "/about/").read_text(encoding="utf-8")
-            for link in expected_links:
-                if f'href="{link}"' not in profile:
-                    fail(f"{lang}: author profile is missing the QassemAi projects-organization link")
+            if "QassemAi" in profile or "qassem.net" in profile.lower():
+                fail(f"{lang}: personal profile must not mention or link to the separate QASSEM company")
             for forbidden_link in (
                 "https://qassem.net/",
                 "https://x.com/QassemAdra",
@@ -499,10 +489,17 @@ def main():
                 "https://www.instagram.com/qassemadra/",
                 "https://www.threads.com/@qassemadra",
             ):
-                if f'href="{forbidden_link}"' in profile:
+                if f"href=\"{forbidden_link}\"" in profile:
                     fail(f"{lang}: personal social account or separate company domain must not appear as a personal profile link: {forbidden_link}")
         if website is not None and website.get("alternateName") != ["قاسم عدرا"]:
             fail("WebSite entity must use the canonical site name and Arabic alternate name only")
+
+    # The personal site must remain independent of the separate QASSEM company brand.
+    for html_path in ROOT.rglob("*.html"):
+        html = html_path.read_text(encoding="utf-8")
+        for forbidden in ("QassemAi", "Qassem projects", "https://qassem.net", "https://github.com/QassemAi", "#qassem-ai"):
+            if forbidden.lower() in html.lower():
+                fail(f"{html_path}: personal website contains forbidden company identity reference: {forbidden}")
 
     # Encyclopedic profile, research archive and featured article.
     for lang in LANGS:
@@ -535,9 +532,10 @@ def main():
                     fail(f"{lang}: Person entity must not include a personal social account or separate company domain in sameAs: {identifier}")
             if "https://github.com/QassemAi" in profile_person.get("sameAs", []):
                 fail(f"{lang}: QassemAi organization must not be listed as a Person sameAs URL")
-            profile_org = next((x for x in about_nodes if x.get("@type") == "Organization" and x.get("@id") == ORIGIN + "/#qassem-ai"), None)
-            if profile_org is None or profile_person.get("affiliation", {}).get("@id") != ORIGIN + "/#qassem-ai":
-                fail(f"{lang}: Person and QassemAi Organization entities are not connected through affiliation")
+            if profile_person.get("affiliation") is not None:
+                fail(f"{lang}: Person entity must not declare a company affiliation")
+            if any(x.get("@type") == "Organization" for x in about_nodes):
+                fail(f"{lang}: personal ProfilePage must not include a QassemAi Organization entity")
             if len(profile_person.get("subjectOf", [])) != 2:
                 fail(f"{lang}: Person entity in ProfilePage graph must link both ACO-LLM scholarly records")
         for section_id in ("profile-facts", "biography", "research-profile", "projects-profile", "writing-profile", "identifiers"):
