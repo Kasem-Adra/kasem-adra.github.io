@@ -80,3 +80,15 @@ html[dir=rtl] .article-content{line-height:1.95}
 .related-article{margin:1.2rem 0 0!important;padding:1rem 0;border-top:1px solid var(--line);font-size:.94rem}
 .related-article span{font-weight:650;color:var(--muted)}
 .related-article a{color:var(--red);font-weight:650}
+
+
+/* Mobile-first article and data-table resilience */
+main,.shell,.subpage,article.longform,.article-content{min-width:0;max-width:100%}
+img,svg,video{max-width:100%;height:auto}
+.article-content,.subpage{overflow-wrap:anywhere}
+.article-table,.results-table{display:block;width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.article-table:focus-visible,.results-table:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.article-table table,.results-table table{width:max-content;min-width:100%;border-collapse:collapse}
+.article-table th,.article-table td,.results-table th,.results-table td{overflow-wrap:anywhere}
+.article-content pre{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:640px){.shell{width:calc(100% - 2rem)}article.longform{width:100%;padding:1.35rem 0}.longform h1{max-width:100%;overflow-wrap:anywhere}.article-table table,.results-table table{min-width:31rem}.article-table,.results-table{margin-inline:0}.article-content{font-size:1rem}.article-content img{display:block;width:auto;max-width:100%;height:auto}.article-content pre{padding:.8rem;font-size:.86rem}}
