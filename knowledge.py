@@ -174,7 +174,7 @@ def shell_page(dist, lang, route, title, description, main, public_build):
 <meta property="og:locale" content="{'ar_SY' if lang == 'ar' else 'fr_FR' if lang == 'fr' else 'en_US'}">
 {og_image}
 <meta name="twitter:card" content="summary_large_image">
-<script src="/theme.js"></script>
+<script defer src="/theme.js"></script>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
