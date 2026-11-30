@@ -570,8 +570,13 @@ def main():
             "ar": "هل يمكن الوثوق بمساعد ذكاء اصطناعي محلي؟",
             "fr": "Peut-on faire confiance à un assistant IA local ?",
         }
-        if featured_labels[lang] not in about:
-            fail(f"{lang}: biography writing section has an empty featured-article link")
+        writing_headings = {"en": "Writing", "ar": "الكتابات", "fr": "Écrits"}
+        writing_section = re.search(
+            re.escape(f'<h2>{writing_headings[lang]}</h2>') + r"(.*?)(?=<h2\\b|</section>)",
+            about, flags=re.S
+        )
+        if not writing_section or featured_labels[lang] not in writing_section.group(1):
+            fail(f"{lang}: biography writing section is empty or missing its featured article")
         if f'href="/{lang}/blog/"' not in about:
             fail(f"{lang}: biography writing section is missing the writing index")
         blog_path = page_path(lang, "/blog/")
