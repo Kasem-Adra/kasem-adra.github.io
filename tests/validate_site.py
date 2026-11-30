@@ -24,7 +24,6 @@ ROUTES = (
     "/publications/aco-llm-results/",
     "/blog/",
     "/blog/checking-work/",
-    "/blog/arabic-calligraphy/",
     "/blog/local-ai-agent-reliability/",
     "/archive/",
 )
