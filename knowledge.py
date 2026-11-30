@@ -487,6 +487,36 @@ def enrich_existing_pages(dist, public_build):
             title = re.sub(r"\s*·\s*Kasem Adra\s*$","",m.group(1) if m else "Kasem Adra")
             d = re.search(r'<meta name="description" content="([^"]*)">',doc,flags=re.I)
             desc = d.group(1) if d else "Kasem Adra — official profile, research and archive."
+        collection_intros = {
+            "/projects/": {
+                "en": "This portfolio brings together a locally run Arabic AI assistant, a Falcon 9 first-stage landing prediction study, and data-science notebooks exploring stock and revenue data. The entries describe the scope of each project and link to the available supporting work.",
+                "ar": "تجمع هذه الصفحة ثلاثة أعمال مختلفة: مساعد ذكاء اصطناعي يعمل محليًا ويدعم العربية، ودراسة للتنبؤ بهبوط المرحلة الأولى من Falcon 9، ودفاتر في علم البيانات لاستكشاف بيانات الأسهم والإيرادات. يوضح كل مدخل نطاق المشروع ويرتبط بالمواد المتاحة عنه.",
+                "fr": "Ce portfolio réunit trois travaux distincts : un assistant IA local prenant en charge l’arabe, une étude de prédiction de l’atterrissage du premier étage de Falcon 9 et des notebooks d’analyse de données boursières et de revenus. Chaque fiche précise le périmètre du projet et renvoie aux ressources disponibles."
+            },
+            "/publications/": {
+                "en": "This index distinguishes two related but separate research records. The ACO-LLM protocol describes the proposed method and evaluation procedure; the held-out evaluation preprint reports experimental results under the stated conditions. The results paper is a preprint and has not been peer reviewed.",
+                "ar": "يفصل هذا الفهرس بين سجلين بحثيين مترابطين ومستقلين. يشرح بروتوكول ACO-LLM المنهج وإجراءات التقييم، بينما تعرض ورقة النتائج الأولية نتائج التجارب على مجموعة الاختبار المحجوبة وفق الشروط المعلنة. ورقة النتائج مسودة أولية لم تخضع لمراجعة الأقران.",
+                "fr": "Cet index distingue deux publications liées mais séparées. Le protocole ACO-LLM décrit la méthode et la procédure d’évaluation ; la prépublication présente les résultats expérimentaux obtenus dans les conditions indiquées. L’article de résultats est une prépublication qui n’a pas été évaluée par les pairs."
+            },
+            "/blog/": {
+                "en": "These articles examine the reliability of local AI assistants from two complementary angles: an evidence-based discussion of agent reliability and a practical guide to checking files, values and tool outcomes independently of an assistant’s completion claim.",
+                "ar": "تتناول المقالات موثوقية المساعدات الذكية المحلية من زاويتين متكاملتين: قراءة بحثية في موثوقية الوكلاء، ودليل عملي لفحص الملفات والقيم ونتائج الأدوات بصورة مستقلة عن ادعاء المساعد إتمام المهمة.",
+                "fr": "Ces articles abordent la fiabilité des assistants IA locaux sous deux angles complémentaires : une analyse documentée de la fiabilité des agents et un guide pratique pour vérifier les fichiers, les valeurs et les résultats des outils indépendamment de l’affirmation de réussite de l’assistant."
+            }
+        }
+        if route in collection_intros:
+            intro_html = f'<p class="collection-intro">{escape(collection_intros[route][lang])}</p>'
+            if 'class="collection-intro"' not in doc:
+                doc, inserted = re.subn(
+                    r'(<h1\b[^>]*>.*?</h1>)',
+                    lambda match: match.group(1) + intro_html,
+                    doc,
+                    count=1,
+                    flags=re.S,
+                )
+                if inserted != 1:
+                    raise RuntimeError("Could not add the collection introduction to " + str(file))
+
         # All pages use the same Person identifier; replace older isolated JSON-LD blocks with one connected graph.
         doc = re.sub(r'<script type="application/ld\+json">.*?</script>',"",doc,flags=re.I|re.S)
         graph = page_schema(lang,route,title,desc)
@@ -689,8 +719,8 @@ def enrich_existing_pages(dist, public_build):
         file.write_text(doc,encoding="utf-8")
 
 def write_root_gateway(dist, public_build):
-    title = "Kasem Adra | Official Website"
-    desc = "Official multilingual website of Kasem Adra, with research publications, projects, biography and writing in English, Arabic and French."
+    title = "Kasem Adra | Language Selection"
+    desc = "Choose English, Arabic or French to explore Kasem Adra’s research publications, projects, biography and writing."
     person = dict(PERSON)
     website = {
         "@type":"WebSite","@id":WEBSITE_ID,"url":ORIGIN+"/","name":"Kasem Adra",
