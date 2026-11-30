@@ -199,7 +199,13 @@ def page(route, title, section, main, section_heading=None):
                       '@id': f'{origin}/en/publications/#collection',
                       'url': f'{origin}/en/publications/', 'about': {'@id': person['@id']}}
         metadata += '<script type="application/ld+json">' + dumps(collection) + '</script>'
-    page_main = f'<section><h2>{section_heading}</h2>{main}</section>' if section_heading else main
+    page_main = re.sub(
+        r'(<h1\\b[^>]*>.*?</h1>)',
+        lambda match: match.group(1) + f'<h2>{escape(section_heading)}</h2>',
+        main,
+        count=1,
+        flags=re.S,
+    ) if section_heading else main
     target = Path('dist'+route+'index.html')
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(f'''<!doctype html>
