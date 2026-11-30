@@ -538,7 +538,7 @@ def enrich_existing_pages(dist, public_build):
                     f'<p><a href="/{lang}/blog/">{profile_titles["writing_link"]}</a></p>'
                 )
                 writing_heading = f'<h2>{profile_titles["writing"]}</h2>'
-                writing_match = re.search(re.escape(writing_heading) + r"(?P<body>.*?)(?=<h2\\b|</section>)", doc, flags=re.S)
+                writing_match = re.search(re.escape(writing_heading) + r"(?P<body>.*?)(?=<h2\b|</section>)", doc, flags=re.S)
                 if writing_match and profile_titles["featured_article"] not in writing_match.group("body"):
                     doc = doc[:writing_match.end(0) - len(writing_match.group("body"))] + writing_content + doc[writing_match.end(0) - len(writing_match.group("body")):]
                 elif not writing_match:
