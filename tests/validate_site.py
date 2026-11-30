@@ -457,8 +457,8 @@ def main():
         # The root language selector is also the primary branded search result.
         expected_root_title = "Kasem Adra | Official Website"
         expected_root_description = (
-            "Official website of Kasem Adra (قاسم عدرا), independent AI researcher "
-            "studying local language models, AI agents, task verification and ACO-LLM."
+            "Official multilingual website of Kasem Adra, with research publications, "
+            "projects, biography and writing in English, Arabic and French."
         )
         if "".join(root_parser.title_text).strip() != expected_root_title:
             fail(f"Root page title should be {expected_root_title!r}")
