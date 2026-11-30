@@ -555,7 +555,7 @@ for lang, (heading_label, featured_label, index_label) in writing_labels.items()
         raise FileNotFoundError(f"Missing localized biography page: {about_file}")
     about_html = about_file.read_text(encoding="utf-8")
     heading = f"<h2>{heading_label}</h2>"
-    section = re.search(re.escape(heading) + r"(?P<body>.*?)(?=<h2\\b|</section>)", about_html, flags=re.S)
+    section = re.search(re.escape(heading) + r"(?P<body>.*?)(?=<h2\b|</section>)", about_html, flags=re.S)
     if section and featured_label not in section.group("body"):
         content = (
             f'<p><a href="/{lang}/blog/local-ai-agent-reliability/">{escape(featured_label)}</a></p>'
