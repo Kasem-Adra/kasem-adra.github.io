@@ -200,7 +200,7 @@ def page(route, title, section, main, section_heading=None):
                       'url': f'{origin}/en/publications/', 'about': {'@id': person['@id']}}
         metadata += '<script type="application/ld+json">' + dumps(collection) + '</script>'
     page_main = re.sub(
-        r'(<h1\\b[^>]*>.*?</h1>)',
+        r'(<h1\b[^>]*>.*?</h1>)',
         lambda match: match.group(1) + f'<h2>{escape(section_heading)}</h2>',
         main,
         count=1,
