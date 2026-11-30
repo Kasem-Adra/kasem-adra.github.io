@@ -563,6 +563,17 @@ def main():
         for section_id in ("profile-facts", "biography", "research-profile", "projects-profile", "writing-profile", "identifiers"):
             if f'id="{section_id}"' not in about:
                 fail(f"{lang}: missing encyclopedic profile section {section_id}")
+        if f'href="/{lang}/blog/local-ai-agent-reliability/"' not in about:
+            fail(f"{lang}: biography writing section is missing its featured article")
+        if f'href="/{lang}/blog/"' not in about:
+            fail(f"{lang}: biography writing section is missing the writing index")
+        blog_path = page_path(lang, "/blog/")
+        blog_parser = parse_page(blog_path)[1]
+        blog_descriptions = blog_parser.meta.get("description", [])
+        if len(blog_descriptions) != 1:
+            fail(f"{lang}: writing index must have exactly one SEO description")
+        elif any(term in blog_descriptions[0].lower() for term in ("calligraphy", "calligraphie", "design", "الخط العربي", "التصميم")):
+            fail(f"{lang}: writing index SEO description refers to the retired calligraphy/design topic")
         if 'class="profile-toc"' not in about or 'class="profile-infobox"' not in about:
             fail(f"{lang}: missing profile table of contents or infobox")
         if 'href="/' + lang + '/archive/"' not in about:
