@@ -572,7 +572,7 @@ def main():
         }
         writing_headings = {"en": "Writing", "ar": "الكتابات", "fr": "Écrits"}
         writing_section = re.search(
-            re.escape(f'<h2>{writing_headings[lang]}</h2>') + r"(.*?)(?=<h2\\b|</section>)",
+            re.escape(f'<h2>{writing_headings[lang]}</h2>') + r"(.*?)(?=<h2\b|</section>)",
             about, flags=re.S
         )
         if not writing_section or featured_labels[lang] not in writing_section.group(1):
