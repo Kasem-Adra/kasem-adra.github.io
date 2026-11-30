@@ -458,9 +458,9 @@ def enrich_existing_pages(dist, public_build):
             "fr":("Résultats de l’évaluation ACO-LLM | Kasem Adra | Prépublication","Résultats de l’évaluation réservée ACO-LLM par Kasem Adra : gain principal de 20,83 points ; prépublication non évaluée par les pairs.")
         },
         "/blog/":{
-            "en":("Writing by Kasem Adra | Articles and Research Notes","Articles, technical notes and writing by Kasem Adra on local AI, task verification and design."),
-            "ar":("كتابات قاسم عدرا | مقالات وملاحظات بحثية","مقالات وملاحظات تقنية وكتابات قاسم عدرا حول الذكاء الاصطناعي المحلي والتحقق من المهام والتصميم."),
-            "fr":("Écrits de Kasem Adra | Articles et notes de recherche","Articles, notes techniques et textes de Kasem Adra sur l’IA locale, la vérification des tâches et le design.")
+            "en":("Writing by Kasem Adra | Articles and Research Notes","Articles and research notes by Kasem Adra on local AI assistants, task verification, tool reliability and ACO-LLM."),
+            "ar":("كتابات قاسم عدرا | مقالات وملاحظات بحثية","مقالات وملاحظات بحثية لقاسم عدرا حول المساعدات الذكية المحلية، والتحقق من إنجاز المهام، وموثوقية الأدوات وACO-LLM."),
+            "fr":("Écrits de Kasem Adra | Articles et notes de recherche","Articles et notes de recherche de Kasem Adra sur les assistants IA locaux, la vérification des tâches, la fiabilité des outils et ACO-LLM.")
         },
         "/blog/checking-work/":{
             "en":("How to Verify an AI Assistant’s Work: A Practical Guide | Kasem Adra","A practical guide to checking files, values and tool outcomes independently of an AI assistant’s completion claim, including silent failures and validation limits."),
