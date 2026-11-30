@@ -493,6 +493,20 @@ def main():
         if website is not None and website.get("alternateName") != ["قاسم عدرا"]:
             fail("WebSite entity must use the canonical site name and Arabic alternate name only")
 
+    # Retired personal-design note must not be generated or linked anywhere.
+    retired_route = "/blog/arabic-calligraphy/"
+    for lang in LANGS:
+        retired_page = ROOT / lang / "blog" / "arabic-calligraphy" / "index.html"
+        if retired_page.exists():
+            fail(f"{lang}: retired calligraphy article must not be generated")
+    for html_path in ROOT.rglob("*.html"):
+        html = html_path.read_text(encoding="utf-8")
+        if retired_route in html:
+            fail(f"{html_path}: retired calligraphy article is still linked")
+    sitemap_file = ROOT / "sitemap.xml"
+    if sitemap_file.exists() and retired_route in sitemap_file.read_text(encoding="utf-8"):
+        fail("Sitemap must not contain the retired calligraphy article")
+
     # The personal site must remain independent of the separate QASSEM company brand.
     for html_path in ROOT.rglob("*.html"):
         html = html_path.read_text(encoding="utf-8")
