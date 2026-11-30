@@ -448,6 +448,19 @@ def main():
             if required not in css_source:
                 fail(f"Mobile layout stylesheet is missing {required!r}")
 
+    # Collection pages must contain useful, language-specific introductions.
+    for lang in ("en", "ar", "fr"):
+        for route in ("/projects/", "/publications/", "/blog/"):
+            collection_file = ROOT / lang / route.strip("/") / "index.html"
+            if not collection_file.is_file():
+                fail(f"Missing collection page: {collection_file}")
+                continue
+            collection_html = collection_file.read_text(encoding="utf-8")
+            if 'class="collection-intro"' not in collection_html:
+                fail(f"{collection_file}: missing substantive collection introduction")
+            if collection_html.count('class="collection-intro"') != 1:
+                fail(f"{collection_file}: collection introduction must appear exactly once")
+
     # Root language selector and its author/site entity graph.
     root_path = ROOT / "index.html"
     if root_path.is_file():
@@ -455,10 +468,10 @@ def main():
         check_common_metadata(root_path, root_parser)
 
         # The root language selector is also the primary branded search result.
-        expected_root_title = "Kasem Adra | Official Website"
+        expected_root_title = "Kasem Adra | Language Selection"
         expected_root_description = (
-            "Official multilingual website of Kasem Adra, with research publications, "
-            "projects, biography and writing in English, Arabic and French."
+            "Choose English, Arabic or French to explore Kasem Adra’s research "
+            "publications, projects, biography and writing."
         )
         if "".join(root_parser.title_text).strip() != expected_root_title:
             fail(f"Root page title should be {expected_root_title!r}")
