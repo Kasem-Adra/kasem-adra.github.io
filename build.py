@@ -327,10 +327,6 @@ def localize_pages():
                 body = body.replace(' lang="ar" dir="rtl"', '')
                 for original, translated in {
                     
-                    'ملاحظة عن تصميم التوقيع الحروفي للموقع.': 'A note on designing the site’s calligraphic signature.',
-                    'في هذا التكوين، تمنح امتدادات الحروف الاسم شكله. ويتفرّع الخط الأحمر على طرفه إلى نقطتين صغيرتين تلمّحان إلى التقنية.': 'In this composition, the extended letterforms give the name its shape. The red stroke splits into two tiny points that evoke electronic contacts.',
-                    'توقيع قاسم عدرا بالخط العربي': 'Kasem Adra’s signature in Arabic calligraphy',
-                    'قاسم عدرا — Arabic calligraphy in black with red flourishes': 'Kasem Adra’s Arabic calligraphy in black with red flourishes',
                 }.items():
                     body = body.replace(original, translated)
                     head = head.replace(original, translated)
@@ -338,13 +334,10 @@ def localize_pages():
                 body = body.replace(' lang="ar" dir="rtl"', '')
                 for original, translated in {
                     
-                    'ملاحظة عن تصميم التوقيع الحروفي للموقع.': 'Une note sur la création de la signature calligraphique du site.',
-                    'في هذا التكوين، تمنح امتدادات الحروف الاسم شكله. ويتفرّع الخط الأحمر على طرفه إلى نقطتين صغيرتين تلمّحان إلى التقنية.': 'Dans cette composition, les prolongements des lettres donnent sa forme au nom. Le trait rouge se divise en deux petites branches dont les points évoquent des contacts électroniques.',
-                    'توقيع قاسم عدرا بالخط العربي': 'Signature de Kasem Adra en calligraphie arabe',
                 }.items():
                     body = body.replace(original, translated)
                     head = head.replace(original, translated)
-            if path in (note, arabic, article):
+            if path in (note, article):
                 body = render_post(body, lang, path)
                 fields, content = posts[locale_path(lang, path)]
                 if path == article:
