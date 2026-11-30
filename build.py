@@ -277,19 +277,19 @@ biographies = {
     'ar': (
         'أنا قاسم عدرا، من مدينة بانياس الساحلية في سوريا. خرجتُ منها، لكنها لم تخرج مني أبدًا. أعيش اليوم في فرنسا. أدرس علوم الحاسوب والذكاء الاصطناعي، وأحمل ماجستير في إدارة الأعمال (MBA) وماجستير في التسويق الرقمي وتحليل البيانات. أعمل على مشاريع تجمع بين البرمجة وتحليل البيانات، من بينها مساعد ذكي يعمل محليًا ويدعم العربية كتابةً وصوتًا.',
         'في بحثي المستقل، أدرس سؤالًا يهمني كلما استخدمت مساعدًا ذكيًا: كيف أعرف أنه أنجز المهمة فعلًا؟ نشرتُ بروتوكول ACO‑LLM لدراسة كيف يمكن للمساعد التحقق من عمله وتصحيح أخطائه أثناء التنفيذ.',
-        'أحب الرسم والخط العربي، ومن هنا جاءت فكرة توقيعي الحروفي في أعلى الموقع. أكتب هنا عن تجاربي مع التقنية وعن مواضيع أخرى تهمّني.',
+        'إلى جانب اهتمامي بالتقنية والبحث، أجد في الخط العربي شغفاً خاصاً.',
         'صورة قاسم عدرا',
     ),
     'en': (
         'I’m Kasem Adra, from the coastal city of Baniyas, Syria. I left Baniyas, but it never left me. I now live in France. I study computer science and artificial intelligence, and hold an MBA (Master of Business Administration) and a Master in Digital Marketing and Analytics. I work on projects that bring together programming and data analysis, including a local AI assistant that supports Arabic text and speech.',
         'My independent research starts with a question I ask whenever I use an AI assistant: how do I know it actually completed the task? I published the ACO‑LLM research protocol to study how assistants can check their work and correct errors as they go.',
-        'I enjoy drawing and Arabic calligraphy, which inspired the signature at the top of this site. I write here about my experiences with technology and other subjects that interest me.',
+        'Alongside my interest in technology and research, I have a particular passion for Arabic calligraphy.',
         'Portrait of Kasem Adra',
     ),
     'fr': (
         'Je suis Kasem Adra, originaire de Baniyas, une ville côtière de Syrie. J’ai quitté Baniyas, mais elle ne m’a jamais quitté. Je vis aujourd’hui en France. J’étudie l’informatique et l’intelligence artificielle. Je suis titulaire d’un MBA (Master of Business Administration) et d’un master en marketing numérique et analyse de données. Mes projets associent programmation et analyse de données. Parmi eux figure un assistant IA local qui prend en charge l’arabe à l’écrit et à l’oral.',
         'Mes recherches indépendantes partent d’une question que je me pose chaque fois que j’utilise un assistant IA : comment savoir s’il a réellement accompli la tâche ? J’ai publié le protocole ACO‑LLM pour étudier comment ces assistants peuvent vérifier leur travail et corriger leurs erreurs en cours de tâche.',
-        'J’aime le dessin et la calligraphie arabe, qui ont inspiré la signature en haut du site. J’écris ici sur mes expériences avec la technologie et sur d’autres sujets qui m’intéressent.',
+        'Parallèlement à mon intérêt pour la technologie et la recherche, la calligraphie arabe me passionne particulièrement.',
         'Portrait de Kasem Adra',
     ),
 }
