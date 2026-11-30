@@ -533,17 +533,17 @@ def enrich_existing_pages(dist, public_build):
                 # Older localized biography templates may contain an empty writing heading.
                 # Ensure every language exposes the featured article and the complete writing index.
                 featured_href = f"/{lang}/blog/local-ai-agent-reliability/"
-                if profile_titles["featured_article"] not in doc:
-                    writing_content = (
-                        f'<p><a href="{featured_href}">{profile_titles["featured_article"]}</a></p>'
-                        f'<p><a href="/{lang}/blog/">{profile_titles["writing_link"]}</a></p>'
-                    )
-                    writing_heading = f'<h2>{profile_titles["writing"]}</h2>'
-                    if writing_heading in doc:
-                        doc = doc.replace(writing_heading, writing_heading + writing_content, 1)
-                    else:
-                        writing_section = f'<section id="writing-profile">{writing_heading}{writing_content}</section>'
-                        doc = doc.replace("</div></main>", writing_section + "</div></main>", 1)
+                writing_content = (
+                    f'<p><a href="{featured_href}">{profile_titles["featured_article"]}</a></p>'
+                    f'<p><a href="/{lang}/blog/">{profile_titles["writing_link"]}</a></p>'
+                )
+                writing_heading = f'<h2>{profile_titles["writing"]}</h2>'
+                writing_match = re.search(re.escape(writing_heading) + r"(?P<body>.*?)(?=<h2\\b|</section>)", doc, flags=re.S)
+                if writing_match and profile_titles["featured_article"] not in writing_match.group("body"):
+                    doc = doc[:writing_match.end(0) - len(writing_match.group("body"))] + writing_content + doc[writing_match.end(0) - len(writing_match.group("body")):]
+                elif not writing_match:
+                    writing_section = f'<section id="writing-profile">{writing_heading}{writing_content}</section>'
+                    doc = doc.replace("</div></main>", writing_section + "</div></main>", 1)
             profile_section = {
                 "en": '<section class="profile-identifiers" id="identifiers"><h2>Public identity and research records</h2><p>Public identifiers and author-controlled records help distinguish this profile from people with similar names. They do not replace independent coverage or peer review.</p><ul><li><a href="' + ORCID + '">ORCID iD: 0009-0004-7615-4978</a></li><li><a href="' + LINKEDIN + '">LinkedIn profile</a></li><li><a href="' + GITHUB + '">Primary GitHub profile</a></li><li><a href="' + PROTOCOL_DOI + '">ACO-LLM research protocol (DOI)</a></li><li><a href="' + RESULTS_DOI + '">ACO-LLM evaluation results (preprint DOI)</a></li><li><a href="/en/archive/">Research archive</a></li></ul></section>',
                 "ar": '<section class="profile-identifiers" id="identifiers"><h2>الهوية العامة والسجلات البحثية</h2><p>تساعد المعرّفات والسجلات التي يديرها المؤلف على تمييز هذا الملف عن الأشخاص المتشابهة أسماؤهم، لكنها لا تحل محل التغطية المستقلة أو التحكيم العلمي.</p><ul><li><a href="' + ORCID + '">معرّف ORCID: 0009-0004-7615-4978</a></li><li><a href="' + LINKEDIN + '">الملف المهني على LinkedIn</a></li><li><a href="' + GITHUB + '">ملف GitHub الأساسي</a></li><li><a href="' + PROTOCOL_DOI + '">بروتوكول ACO-LLM البحثي (DOI)</a></li><li><a href="' + RESULTS_DOI + '">نتائج تقييم ACO-LLM (DOI الورقة الأولية)</a></li><li><a href="/ar/archive/">الأرشيف البحثي</a></li></ul></section>',
