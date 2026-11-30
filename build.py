@@ -216,7 +216,7 @@ for route, title, section, content in [
     (paper, 'ACO‑LLM','Research',f'<p class="label">RESEARCH PROTOCOL · 2026</p><p>{paper_title}</p><p>The protocol describes a comparison of different ways to route tasks, verify their results, and repair failures under limited computing resources.</p><p><a href="{doi}">Open the protocol on Zenodo</a></p>'),
     (note, 'How do we verify an assistant’s work?','Blog','<p>If an assistant is asked to create a file, we can test the result by inspecting the file and its contents directly. This is one way to evaluate a task independently of the model’s own judgment.</p>'),
 ]:
-    attrs = ' lang="ar" dir="rtl"' if route == arabic else ''
+    attrs = ''
     page(route, title, section, f'<div class="subpage"{attrs}><h1>{title}</h1>{content}</div>')
 
 # Each locale shares the same page structure and keeps stable content paths.
