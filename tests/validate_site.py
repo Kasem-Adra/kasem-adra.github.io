@@ -48,6 +48,7 @@ class PageAudit(HTMLParser):
         self._jsonld_buffer = None
         self._title_depth = 0
         self.title_text = []
+        self.heading_levels = []
 
     def handle_starttag(self, tag, attrs):
         names = [name for name, _ in attrs if name]
@@ -58,6 +59,9 @@ class PageAudit(HTMLParser):
         values = dict(attrs)
         if tag == "html":
             self.html_attrs = values
+
+        if re.fullmatch(r"h[1-6]", tag):
+            self.heading_levels.append(int(tag[1]))
 
         if tag == "title":
             self._title_depth += 1
@@ -224,6 +228,31 @@ def check_localized_page(lang, route):
 
     source, parser = parse_page(path)
     check_common_metadata(path, parser)
+
+    for previous, current in zip(parser.heading_levels, parser.heading_levels[1:]):
+        if current > previous + 1:
+            fail(f"{path}: heading hierarchy skips from H{previous} to H{current}")
+            break
+
+    if route == "/about/":
+        writing_section = re.search(r'<section\b[^>]*id="writing-profile"[^>]*>(.*?)</section>', source, flags=re.S)
+        if (
+            not writing_section
+            or f'href="/{lang}/blog/local-ai-agent-reliability/"' not in writing_section.group(1)
+            or f'href="/{lang}/blog/"' not in writing_section.group(1)
+        ):
+            fail(f"{path}: biography writing section must link to the featured article and writing index")
+
+    title_text = "".join(parser.title_text).strip()
+    title_limits = {
+        ("en", "/publications/aco-llm/"): 60,
+        ("fr", "/about/"): 60,
+        ("fr", "/blog/local-ai-agent-reliability/"): 60,
+        ("fr", "/publications/aco-llm-results/"): 60,
+    }
+    limit = title_limits.get((lang, route))
+    if limit and len(title_text) > limit:
+        fail(f"{path}: title is {len(title_text)} characters; expected at most {limit}: {title_text}")
 
     expected_canonical = ORIGIN + f"/{lang}" + route
     if parser.canonicals != [expected_canonical]:
