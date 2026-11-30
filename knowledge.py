@@ -10,7 +10,6 @@ WEBSITE_ID = ORIGIN + "/#website"
 LANGS = ("en", "ar", "fr")
 LINKEDIN = "https://www.linkedin.com/in/kasem-adra/"
 GITHUB = "https://github.com/Kasem-Adra"
-GITHUB_PROJECTS = "https://github.com/QassemAi"
 ORCID = "https://orcid.org/0009-0004-7615-4978"
 PROTOCOL_DOI = "https://doi.org/10.5281/zenodo.24488951"
 RESULTS_DOI = "https://doi.org/10.5281/zenodo.24549236"
