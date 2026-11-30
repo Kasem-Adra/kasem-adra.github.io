@@ -523,9 +523,9 @@ def localize_pages():
             output.parent.mkdir(parents=True, exist_ok=True)
             if path == '/':
                 title, description = {
-                    'en': ('Kasem Adra | Independent AI Researcher', 'Kasem Adra is an independent AI researcher in France. Explore his work on local AI assistants, the ACO‑LLM protocol, and Arabic calligraphy.'),
-                    'ar': ('قاسم عدرا | باحث مستقل في الذكاء الاصطناعي', 'قاسم عدرا، باحث مستقل في الذكاء الاصطناعي من بانياس ويعيش في فرنسا. تعرّف على مشاريعه في الذكاء الاصطناعي المحلي وبروتوكول ACO‑LLM وكتاباته عن الخط العربي.'),
-                    'fr': ('Kasem Adra | Chercheur indépendant en intelligence artificielle', 'Kasem Adra est chercheur indépendant en IA en France. Découvrez ses projets sur les assistants IA locaux, le protocole ACO‑LLM et ses articles sur la calligraphie arabe.'),
+                    'en': ('Kasem Adra | Independent AI Researcher', 'Official profile of Kasem Adra: independent AI research on local assistants, task verification, ACO-LLM publications and selected projects.'),
+                    'ar': ('قاسم عدرا | باحث مستقل في الذكاء الاصطناعي', 'الملف الرسمي لقاسم عدرا: أبحاث الذكاء الاصطناعي المحلي، التحقق من إنجاز المهام، منشورات ACO-LLM والمشاريع التقنية.'),
+                    'fr': ('Kasem Adra | Chercheur indépendant en intelligence artificielle', 'Site officiel de Kasem Adra : recherche indépendante sur les assistants IA locaux, la vérification des tâches, les publications ACO-LLM et les projets techniques.'),
                 }[lang]
                 head = sub(r'<title>[^<]*</title>', lambda _: f'<title>{escape(title)}</title>', head)
                 head = sub(r'<meta name="description" content="[^"]*">', lambda _: f'<meta name="description" content="{escape(description, quote=True)}">', head)
