@@ -689,8 +689,8 @@ def enrich_existing_pages(dist, public_build):
         file.write_text(doc,encoding="utf-8")
 
 def write_root_gateway(dist, public_build):
-    title = "Kasem Adra | Independent AI Researcher"
-    desc = "Official website of Kasem Adra (قاسم عدرا), independent AI researcher studying local language models, AI agents, task verification and ACO-LLM."
+    title = "Kasem Adra | Official Website"
+    desc = "Official multilingual website of Kasem Adra, with research publications, projects, biography and writing in English, Arabic and French."
     person = dict(PERSON)
     website = {
         "@type":"WebSite","@id":WEBSITE_ID,"url":ORIGIN+"/","name":"Kasem Adra",
