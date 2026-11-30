@@ -635,28 +635,56 @@ def enrich_existing_pages(dist, public_build):
         doc = doc.replace("</head>", alternate_tags + "</head>", 1)
         if route == "/about/":
             writing_heading = f'<h2>{profile_titles["writing"]}</h2>'
+            interests_heading = f'<h2>{profile_titles["interests"]}</h2>'
             writing_section = (
                 f'<section id="writing-profile">{writing_heading}'
                 f'<p><a href="/{lang}/blog/local-ai-agent-reliability/">{profile_titles["featured_article"]}</a></p>'
                 f'<p><a href="/{lang}/blog/">{profile_titles["writing_link"]}</a></p>'
                 f'</section>'
             )
-            writing_pattern = re.compile(
-                re.escape(writing_heading) + r'.*?(?=<h2\b|</div>|</main>)',
+            # Some legacy biography templates wrap the writing heading and interests
+            # in one section, while the injected writing section adds a nested section.
+            # Normalize that structure into two sibling sections, with unique IDs.
+            nested_pattern = re.compile(
+                r'<section id="writing-profile"><section id="writing-profile">(.*?)</section>'
+                + re.escape(interests_heading)
+                + r'(.*?)</section>',
                 flags=re.S,
             )
-            doc, writing_replacements = writing_pattern.subn(
-                lambda _match: writing_section,
+            normalized, nested_count = nested_pattern.subn(
+                lambda match: writing_section
+                + f'<section id="other-interests">{interests_heading}{match.group(2)}</section>',
                 doc,
                 count=1,
             )
-            if writing_replacements != 1:
-                raise RuntimeError("Could not render the biography writing section on " + str(file))
+            if nested_count:
+                doc = normalized
+            else:
+                # If the template is already flat, replace the writing block in place.
+                writing_pattern = re.compile(
+                    r'<section id="writing-profile">.*?</section>',
+                    flags=re.S,
+                )
+                if writing_pattern.search(doc):
+                    doc = writing_pattern.sub(lambda _match: writing_section, doc, count=1)
+                else:
+                    heading_pattern = re.compile(
+                        re.escape(writing_heading) + r'.*?(?=<h2\b|</div>|</main>)',
+                        flags=re.S,
+                    )
+                    doc, replaced = heading_pattern.subn(
+                        lambda _match: writing_section,
+                        doc,
+                        count=1,
+                    )
+                    if replaced != 1:
+                        raise RuntimeError("Could not render the biography writing section on " + str(file))
             if (
-                f'href="/{lang}/blog/local-ai-agent-reliability/"' not in doc
+                doc.count('id="writing-profile"') != 1
+                or f'href="/{lang}/blog/local-ai-agent-reliability/"' not in doc
                 or f'href="/{lang}/blog/"' not in doc
             ):
-                raise RuntimeError("Biography writing links are missing on " + str(file))
+                raise RuntimeError("Biography writing markup or links are invalid on " + str(file))
 
         file.write_text(doc,encoding="utf-8")
 
