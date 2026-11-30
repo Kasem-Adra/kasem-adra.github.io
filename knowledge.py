@@ -273,7 +273,6 @@ def page_schema(lang, route, title, description):
         slug = route.strip("/").split("/")[-1]
         post_titles = {
             "checking-work": {"en":"How to Verify an AI Assistant’s Work: A Practical Guide","ar":"كيف نتحقّق من عمل المساعد الذكي؟ دليل عملي","fr":"Comment vérifier le travail d’un assistant IA ? Guide pratique"},
-            "arabic-calligraphy": {"en":"When Letters Become a Drawing","ar":"حين تصبح الحروف رسمة","fr":"Quand les lettres deviennent un dessin"},
             "local-ai-agent-reliability": {"en":"Can We Trust a Local AI Assistant?","ar":"هل يمكن الوثوق بمساعد ذكاء اصطناعي محلي؟","fr":"Peut-on faire confiance à un assistant IA local ?"}
         }
         post = {
@@ -300,8 +299,6 @@ def page_schema(lang, route, title, description):
             ]
             post["citation"] = [PROTOCOL_DOI, RESULTS_DOI]
             post["isAccessibleForFree"] = True
-        if slug == "arabic-calligraphy":
-            post["image"] = ORIGIN + "/assets/kasem-calligraphy-transparent.png"
         if slug == "local-ai-agent-reliability":
             post["image"] = ORIGIN + "/assets/local-ai-agent-reliability-hero.webp"
             post["articleSection"] = "Local AI; AI agents; reliability engineering"
@@ -357,7 +354,6 @@ def page_schema(lang, route, title, description):
             "hasPart":[
                 {"@id":ORIGIN+f"/{lang}/blog/local-ai-agent-reliability/#article"},
                 {"@id":ORIGIN+f"/{lang}/blog/checking-work/#article"},
-                {"@id":ORIGIN+f"/{lang}/blog/arabic-calligraphy/#article"}
             ]
         })
     if route == "/publications/":
@@ -396,7 +392,6 @@ def page_schema(lang, route, title, description):
                     "ar":"كيف نتحقّق من عمل المساعد الذكي؟",
                     "fr":"Comment vérifier le travail d’un assistant IA ?"
                 }[lang],
-                "arabic-calligraphy":"When Letters Become a Drawing"
             }
             crumbs.append({"name":labels.get(segment,segment.replace("-"," ").title()),"item":href})
     graph.append({
@@ -477,11 +472,6 @@ def enrich_existing_pages(dist, public_build):
             "ar":("هل يمكن الوثوق بمساعد ذكاء اصطناعي محلي؟ | قاسم عدرا","دليل موثق عن الذكاء الاصطناعي المحلي وموثوقية الوكلاء وفشل الأدوات الصامت والتحقق المستقل ونتائج ACO-LLM."),
             "fr":("Peut-on faire confiance à un assistant IA local ? | Kasem Adra","Guide documenté sur l’IA locale, la fiabilité des agents, les défaillances silencieuses des outils, la vérification indépendante et l’évaluation ACO-LLM.")
         },
-        "/blog/arabic-calligraphy/":{
-            "en":("Arabic Calligraphy and the Kasem Adra Signature","A short design note about the Arabic calligraphic signature used on Kasem Adra’s website."),
-            "ar":("الخط العربي وتوقيع قاسم عدرا","ملاحظة تصميمية عن التوقيع الحروفي العربي المستخدم في موقع قاسم عدرا."),
-            "fr":("Calligraphie arabe et signature de Kasem Adra","Une note de design sur la signature calligraphique arabe utilisée sur le site de Kasem Adra.")
-        }
     }
     for file in dist.rglob("index.html"):
         if file == dist / "index.html":
