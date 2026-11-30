@@ -427,6 +427,27 @@ def main():
             if any(key.startswith("citation_") for key in alias_parser.meta):
                 fail(f"{alias_page}: English alias must not duplicate canonical Google Scholar citation metadata")
 
+
+    # Mobile layout: articles and wide research tables must remain contained and scrollable.
+    stylesheet = ROOT / "style.css"
+    if not stylesheet.is_file():
+        fail("Missing site stylesheet")
+    else:
+        css_source = stylesheet.read_text(encoding="utf-8")
+        for selector in (".article-table", ".results-table"):
+            if selector not in css_source:
+                fail(f"Missing responsive table rule: {selector}")
+        for required in (
+            "overflow-x:auto",
+            "overscroll-behavior-inline:contain",
+            "-webkit-overflow-scrolling:touch",
+            "@media(max-width:640px)",
+            ".article-content pre",
+            "overflow-wrap:anywhere",
+        ):
+            if required not in css_source:
+                fail(f"Mobile layout stylesheet is missing {required!r}")
+
     # Root language selector and its author/site entity graph.
     root_path = ROOT / "index.html"
     if root_path.is_file():
@@ -434,10 +455,10 @@ def main():
         check_common_metadata(root_path, root_parser)
 
         # The root language selector is also the primary branded search result.
-        expected_root_title = "Kasem Adra | Independent AI Researcher"
+        expected_root_title = "Kasem Adra | Official Website"
         expected_root_description = (
-            "Official website of Kasem Adra (قاسم عدرا), independent AI researcher "
-            "studying local language models, AI agents, task verification and ACO-LLM."
+            "Official multilingual website of Kasem Adra, with research publications, "
+            "projects, biography and writing in English, Arabic and French."
         )
         if "".join(root_parser.title_text).strip() != expected_root_title:
             fail(f"Root page title should be {expected_root_title!r}")
