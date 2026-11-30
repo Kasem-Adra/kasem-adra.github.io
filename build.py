@@ -496,9 +496,9 @@ def localize_pages():
                 card = row(category, card_title, card_description, locale_path(lang, results.PATH))
                 body = body.replace('</div></main>', card + '</div></main>', 1)
             about_title, membership = {
-                'en': ('About', 'Member of the Association nationale de l’intelligence artificielle (ANIA), France.'),
-                'ar': ('عني', 'عضو في الجمعية الوطنية للذكاء الاصطناعي (ANIA)، فرنسا.'),
-                'fr': ('À propos', 'Membre de l’Association nationale de l’intelligence artificielle (ANIA).'),
+                'en': ('About', 'Member of the National Association for Artificial Intelligence (ANIA) in France.'),
+                'ar': ('عني', 'عضو في الجمعية الوطنية للذكاء الاصطناعي (ANIA) في فرنسا.'),
+                'fr': ('À propos', 'Membre de l’Association nationale de l’intelligence artificielle (ANIA) en France.'),
             }[lang]
             about_link = f'<a href="{locale_path(lang, about)}"' + (' aria-current="page"' if path == about else '') + f'>{about_title}</a>'
             body = body.replace('</nav></header>', about_link + '</nav></header>', 1)
