@@ -37,7 +37,6 @@ doi = 'https://doi.org/' + publication['doi']
 project = '/projects/local-assistant/'
 paper = '/publications/aco-llm/'
 note = '/blog/checking-work/'
-arabic = '/blog/arabic-calligraphy/'
 article = '/blog/local-ai-agent-reliability/'
 logo = '/assets/kasem-calligraphy-transparent.png'
 paper_title = publication['title']
@@ -145,7 +144,7 @@ def row(category, title, description, url, lang='en'):
 
 projects = row('PROJECT', 'A local AI assistant for Arabic', 'An on-device assistant for text, speech, and tool use.', project)
 research = row('RESEARCH', 'ACO‑LLM', 'A protocol for testing how local models check and repair their work.', paper)
-blog = row('FEATURED ARTICLE', 'Can We Trust a Local AI Assistant?', 'An evidence-based guide to local AI, agent reliability, verification, and ACO-LLM.', article) + row('RESEARCH NOTE', 'How do we verify an assistant’s work?', 'A small example of checking outcomes independently of the model.', note) + row('ART & DESIGN', 'حين تصبح الحروف رسمة', 'ملاحظة عن تصميم التوقيع الحروفي للموقع.', arabic, lang='ar')
+blog = row('FEATURED ARTICLE', 'Can We Trust a Local AI Assistant?', 'An evidence-based guide to local AI, agent reliability, verification, and ACO-LLM.', article) + row('RESEARCH NOTE', 'How do we verify an assistant’s work?', 'A small example of checking outcomes independently of the model.', note)
 profile = '<div class="profiles"><a href="https://github.com/Kasem-Adra">GitHub</a><a href="https://orcid.org/0009-0004-7615-4978">ORCID</a><a href="https://www.linkedin.com/in/kasem-adra/">LinkedIn</a><a href="https://zenodo.org/records/24488951">Zenodo</a></div>'
 
 def page(route, title, section, main):
@@ -216,6 +215,7 @@ for route, title, section, content in [
     (project, 'A local AI assistant for Arabic','Projects','<p>An experiment in running an assistant on-device with Arabic text and speech. It combines a local language model with tools for carrying out tasks.</p><p><a href="https://github.com/Kasem-Adra">GitHub profile</a></p>'),
     (paper, 'ACO‑LLM','Research',f'<p class="label">RESEARCH PROTOCOL · 2026</p><p>{paper_title}</p><p>The protocol describes a comparison of different ways to route tasks, verify their results, and repair failures under limited computing resources.</p><p><a href="{doi}">Open the protocol on Zenodo</a></p>'),
     (note, 'How do we verify an assistant’s work?','Blog','<p>If an assistant is asked to create a file, we can test the result by inspecting the file and its contents directly. This is one way to evaluate a task independently of the model’s own judgment.</p>'),
+    # retired calligraphy article removed
     (arabic, 'حين تصبح الحروف رسمة','Blog',f'<p>في هذا التكوين، تمنح امتدادات الحروف الاسم شكله. ويتفرّع الخط الأحمر على طرفه إلى نقطتين صغيرتين تلمّحان إلى التقنية.</p><img class="article-logo" src="{logo}" alt="توقيع قاسم عدرا بالخط العربي" width="1254" height="1254">'),
 ]:
     attrs = ' lang="ar" dir="rtl"' if route == arabic else ''
@@ -227,7 +227,7 @@ translations = {
         'الرئيسية', 'المشاريع', 'الأبحاث', 'المدونة', 'قاسم عدرا',
         'باحث مستقل في الذكاء الاصطناعي',
         'أبني مساعدين أذكياء يعملون محليًا، وأدرس كيف يمكنهم التحقق من عملهم وتصحيح أخطائهم أثناء تنفيذ المهام. أعمل من فرنسا وأطوّر أدوات تدعم العربية.',
-        'أعمال مختارة', 'أحدث المقالات', 'مشروع', 'بحث', 'ملاحظة بحثية', 'فن وتصميم',
+        'أعمال مختارة', 'أحدث المقالات', 'مشروع', 'بحث', 'ملاحظة بحثية',
         'مساعد ذكاء اصطناعي محلي بالعربية', 'مساعد يعمل على الجهاز ويدعم النص والصوت واستخدام الأدوات.',
         'بروتوكول لاختبار كيفية تحقّق النماذج المحلية من عملها وإصلاح أخطائها.',
         'كيف نتحقّق من عمل المساعد؟', 'مثال بسيط لفحص نتائج المهام بصورة مستقلة عن النموذج.',
@@ -242,7 +242,7 @@ translations = {
         'Accueil', 'Projets', 'Recherche', 'Blog', 'Kasem Adra',
         'Chercheur indépendant en IA',
         'Je développe des assistants IA qui fonctionnent en local et j’étudie comment ils peuvent vérifier leur travail et corriger leurs erreurs pendant une tâche. Basé en France, je crée des outils qui prennent en charge l’arabe.',
-        'Travaux choisis', 'Derniers articles', 'PROJET', 'RECHERCHE', 'NOTE DE RECHERCHE', 'ART ET DESIGN',
+        'Travaux choisis', 'Derniers articles', 'PROJET', 'RECHERCHE', 'NOTE DE RECHERCHE',
         'Un assistant IA local en arabe', 'Un assistant sur appareil pour le texte, la voix et l’utilisation d’outils.',
         'Un protocole pour évaluer comment les modèles locaux vérifient et corrigent leur travail.',
         'Comment vérifier le travail d’un assistant ?', 'Un exemple de vérification des résultats indépendante du modèle.',
@@ -258,7 +258,7 @@ source_strings = [
     'Home', 'Projects', 'Research', 'Blog', 'Kasem Adra',
     'INDEPENDENT AI RESEARCHER',
     'I build AI assistants that run locally and study how they can check their work and correct errors as they complete tasks. I’m based in France and build tools that support Arabic.',
-    'Selected work', 'Latest writing', 'PROJECT', 'RESEARCH', 'RESEARCH NOTE', 'ART & DESIGN',
+    'Selected work', 'Latest writing', 'PROJECT', 'RESEARCH', 'RESEARCH NOTE',
     'A local AI assistant for Arabic', 'An on-device assistant for text, speech, and tool use.',
     'A protocol for testing how local models check and repair their work.',
     'How do we verify an assistant’s work?', 'A small example of checking outcomes independently of the model.',
@@ -309,7 +309,7 @@ def localize_pages():
         'ar': {'en': 'الإنجليزية', 'ar': 'العربية', 'fr': 'الفرنسية'},
         'fr': {'en': 'Anglais', 'ar': 'Arabe', 'fr': 'Français'},
     }
-    paths = ('/', *tuple(nav.values())[1:], project, paper, results.PATH, about, note, arabic, article)
+    paths = ('/', *tuple(nav.values())[1:], project, paper, results.PATH, about, note, article)
     for path in paths:
         base = Path(f'dist{path}index.html').read_text(encoding='utf-8')
         for lang in labels:
@@ -328,7 +328,7 @@ def localize_pages():
             if lang == 'en':
                 body = body.replace(' lang="ar" dir="rtl"', '')
                 for original, translated in {
-                    'حين تصبح الحروف رسمة': 'When Letters Become a Drawing',
+                    
                     'ملاحظة عن تصميم التوقيع الحروفي للموقع.': 'A note on designing the site’s calligraphic signature.',
                     'في هذا التكوين، تمنح امتدادات الحروف الاسم شكله. ويتفرّع الخط الأحمر على طرفه إلى نقطتين صغيرتين تلمّحان إلى التقنية.': 'In this composition, the extended letterforms give the name its shape. The red stroke splits into two tiny points that evoke electronic contacts.',
                     'توقيع قاسم عدرا بالخط العربي': 'Kasem Adra’s signature in Arabic calligraphy',
@@ -339,7 +339,7 @@ def localize_pages():
             if lang == 'fr':
                 body = body.replace(' lang="ar" dir="rtl"', '')
                 for original, translated in {
-                    'حين تصبح الحروف رسمة': 'Quand les lettres deviennent un dessin',
+                    
                     'ملاحظة عن تصميم التوقيع الحروفي للموقع.': 'Une note sur la création de la signature calligraphique du site.',
                     'في هذا التكوين، تمنح امتدادات الحروف الاسم شكله. ويتفرّع الخط الأحمر على طرفه إلى نقطتين صغيرتين تلمّحان إلى التقنية.': 'Dans cette composition, les prolongements des lettres donnent sa forme au nom. Le trait rouge se divise en deux petites branches dont les points évoquent des contacts électroniques.',
                     'توقيع قاسم عدرا بالخط العربي': 'Signature de Kasem Adra en calligraphie arabe',
