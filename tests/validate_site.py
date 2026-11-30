@@ -565,6 +565,13 @@ def main():
                 fail(f"{lang}: missing encyclopedic profile section {section_id}")
         if f'href="/{lang}/blog/local-ai-agent-reliability/"' not in about:
             fail(f"{lang}: biography writing section is missing its featured article")
+        featured_labels = {
+            "en": "Can We Trust a Local AI Assistant?",
+            "ar": "هل يمكن الوثوق بمساعد ذكاء اصطناعي محلي؟",
+            "fr": "Peut-on faire confiance à un assistant IA local ?",
+        }
+        if featured_labels[lang] not in about:
+            fail(f"{lang}: biography writing section has an empty featured-article link")
         if f'href="/{lang}/blog/"' not in about:
             fail(f"{lang}: biography writing section is missing the writing index")
         blog_path = page_path(lang, "/blog/")
