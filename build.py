@@ -7,6 +7,7 @@ from json import dumps, loads
 from re import sub
 import re
 import results
+import results_pdf as results_pdf_builder
 import article_render as article_renderer
 
 public_build = environ.get('SITE_PUBLIC') == '1'
@@ -115,7 +116,7 @@ results_pdf_legacy = '/files/aco-llm-results.pdf'
 results_pdf = '/en/publications/aco-llm-results/aco-llm-results.pdf'
 results_pdf_target = Path('dist' + results_pdf_legacy)
 results_pdf_target.parent.mkdir(parents=True, exist_ok=True)
-results_pdf_target.write_bytes(b64decode(Path('_publications/aco-llm-results.pdf.b64').read_text(encoding='ascii')))
+results_pdf_builder.generate(results_pdf_target)
 results_pdf_public_target = Path('dist' + results_pdf)
 results_pdf_public_target.parent.mkdir(parents=True, exist_ok=True)
 results_pdf_public_target.write_bytes(results_pdf_target.read_bytes())

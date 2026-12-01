@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import hashlib
 import json
+from pypdf import PdfReader
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -416,6 +417,29 @@ def main():
             fail(f"{english_page}: citation PDF is missing: {pdf_file}")
         elif not pdf_file.read_bytes().startswith(b"%PDF-"):
             fail(f"{english_page}: citation PDF does not have a valid PDF header")
+        elif doi == "10.5281/zenodo.24549236":
+            try:
+                reader = PdfReader(str(pdf_file))
+                pdf_text = "\n".join(page.extract_text() or "" for page in reader.pages)
+                required_pdf_text = (
+                    "Abstract",
+                    "20.83",
+                    "18.23",
+                    "23.44",
+                    "363/384",
+                    "1,192/1,344",
+                    "References",
+                    "10.5281/zenodo.24488951",
+                )
+                for term in required_pdf_text:
+                    if term not in pdf_text:
+                        fail(f"{english_page}: revised results PDF is missing required manuscript text {term!r}")
+                if pdf_text.rfind("References") < pdf_text.rfind("Reproducibility and availability"):
+                    fail(f"{english_page}: PDF References must appear after the manuscript body")
+                if "[1]" not in pdf_text:
+                    fail(f"{english_page}: PDF must include a numbered in-text citation to reference [1]")
+            except Exception as exc:
+                fail(f"{english_page}: could not extract revised results PDF text: {exc}")
         for lang in ("ar", "fr"):
             localized_page = page_path(lang, route)
             _, localized_parser = parse_page(localized_page)
@@ -709,6 +733,14 @@ def main():
         }
         if results_summary_labels[lang] not in results_page:
             fail(f"{lang}: results page is missing a plain-language summary")
+        abstract_labels = {"en": "Abstract", "ar": "الملخص", "fr": "Résumé"}
+        abstract_openings = {
+            "en": "We evaluated Adaptive Cognitive Orchestration",
+            "ar": "قيّمنا منهجية Adaptive Cognitive Orchestration",
+            "fr": "Nous avons évalué Adaptive Cognitive Orchestration",
+        }
+        if abstract_labels[lang] not in results_page or abstract_openings[lang] not in results_page:
+            fail(f"{lang}: results page is missing the formal research abstract")
         rate_clarity = {
             "en": ("62.05%", "88.69%", "+26.64", "+20.83"),
             "ar": ("62.05%", "88.69%", "+26.64", "+20.83"),
