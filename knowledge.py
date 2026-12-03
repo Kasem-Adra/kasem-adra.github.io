@@ -12,7 +12,7 @@ LINKEDIN = "https://www.linkedin.com/in/kasem-adra/"
 GITHUB = "https://github.com/Kasem-Adra"
 ORCID = "https://orcid.org/0009-0004-7615-4978"
 PROTOCOL_DOI = "https://doi.org/10.5281/zenodo.24488951"
-RESULTS_DOI = "https://doi.org/10.5281/zenodo.24549236"
+RESULTS_DOI = "https://doi.org/10.5281/zenodo.24771509"
 ARCHIVE_ROUTE = "/archive/"
 
 PERSON = {
@@ -211,7 +211,7 @@ def archive_index_html(lang):
 </section>
 <section><h2>{escape(u["archive"])}</h2>{cards}</section>
 <section><h2>{escape(u["research_archive"])}</h2>
-<p><a href="/{lang}/publications/"> {escape(u["research"])} </a> · <a href="{PROTOCOL_DOI}">DOI 10.5281/zenodo.24488951</a> · <a href="{RESULTS_DOI}">DOI 10.5281/zenodo.24549236</a></p>
+<p><a href="/{lang}/publications/"> {escape(u["research"])} </a> · <a href="{PROTOCOL_DOI}">DOI 10.5281/zenodo.24488951</a> · <a href="{RESULTS_DOI}">DOI 10.5281/zenodo.24771509</a></p>
 </section>'''
     return main
 
@@ -260,10 +260,10 @@ def page_schema(lang, route, title, description):
             "@id": RESULTS_DOI,
             "headline": "Adaptive Cognitive Orchestration for Local Language Models: A Held-Out Evaluation of Structural Verification and Repair",
             "author": {"@id": PERSON_ID},
-            "datePublished": "2026-11-26",
+            "datePublished": "2026-12-03",
             "url": canonical,
             "sameAs": RESULTS_DOI,
-            "identifier": {"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.24549236"},
+            "identifier": {"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.24771509"},
             "inLanguage": "en",
             "isPartOf": {"@id": ORIGIN + f"/{lang}/publications/#collection"},
             "description": "Research preprint; not peer reviewed."
@@ -311,7 +311,7 @@ def page_schema(lang, route, title, description):
             ]
             post["citation"] = [
                 "https://doi.org/10.5281/zenodo.24488951",
-                "https://doi.org/10.5281/zenodo.24549236",
+                "https://doi.org/10.5281/zenodo.24771509",
                 "https://deepmind.google/models/gemma/gemma-4/",
                 "https://ollama.com/library/gemma4:12b-it-qat",
                 "https://doi.org/10.6028/NIST.AI.600-1",

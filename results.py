@@ -87,7 +87,7 @@ T = {
  proto='Ce protocole décrit la conception de l’évaluation. L’évaluation a été réalisée et ses résultats ont été publiés dans un article distinct.'),
 }
 
-DOI = '10.5281/zenodo.24549236'
+DOI = '10.5281/zenodo.24771509'
 TITLE = 'Adaptive Cognitive Orchestration for Local Language Models: A Held-Out Evaluation of Structural Verification and Repair'
 PATH = '/publications/aco-llm-results/'
 
@@ -146,6 +146,6 @@ def render(lang):
         f'<table><thead><tr>{headers}</tr></thead><tbody>{rows}</tbody></table></div><p>{fmt("rawnote")}</p>'
         f'<h2>{t["hsil"]}</h2><p>{fmt("sil")}</p><h2>{t["hdes"]}</h2><p>{fmt("des")}</p><p>{fmt("arms")}</p>'
         f'<h2>{t["hlim"]}</h2><ul>{limits}</ul><h2>{references_title}</h2><ol>{protocol_reference}</ol><h2>{labels[lang][0]}</h2>'
-        f'<p lang="en" dir="ltr">Adra, K. (2026). <cite>{TITLE}</cite> [Preprint]. Zenodo. '
+        f'<p lang="en" dir="ltr">Adra, K. (2026). <cite>{TITLE}</cite> [Preprint, v2]. Zenodo. '
         f'<a href="https://doi.org/{DOI}">{DOI}</a></p></div>'
     )

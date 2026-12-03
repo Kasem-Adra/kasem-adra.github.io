@@ -391,8 +391,8 @@ def main():
         (
             "/publications/aco-llm-results/",
             "Adaptive Cognitive Orchestration for Local Language Models: A Held-Out Evaluation of Structural Verification and Repair",
-            "2026/11/26",
-            "10.5281/zenodo.24549236",
+            "2026/12/03",
+            "10.5281/zenodo.24771509",
             "/en/publications/aco-llm-results/aco-llm-results.pdf",
         ),
     )
@@ -735,7 +735,7 @@ def main():
 
         article_urls = (
             "https://doi.org/10.5281/zenodo.24488951",
-            "https://doi.org/10.5281/zenodo.24549236",
+            "https://doi.org/10.5281/zenodo.24771509",
             "https://deepmind.google/models/gemma/gemma-4/",
             "https://ollama.com/library/gemma4:12b-it-qat",
             "https://doi.org/10.6028/NIST.AI.600-1",

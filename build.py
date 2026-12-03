@@ -104,9 +104,9 @@ person = {
         },
         {
             '@type': 'ScholarlyArticle',
-            '@id': 'https://doi.org/10.5281/zenodo.24549236',
+            '@id': 'https://doi.org/10.5281/zenodo.24771509',
             'name': 'Adaptive Cognitive Orchestration for Local Language Models: A Held-Out Evaluation of Structural Verification and Repair',
-            'url': 'https://doi.org/10.5281/zenodo.24549236',
+            'url': 'https://doi.org/10.5281/zenodo.24771509',
         },
     ],
 }
@@ -170,8 +170,8 @@ def page(route, title, section, main, section_heading=None):
         citations = {
             'title': 'Adaptive Cognitive Orchestration for Local Language Models: A Held-Out Evaluation of Structural Verification and Repair',
             'author': 'Kasem Adra',
-            'publication_date': '2026/11/26',
-            'doi': '10.5281/zenodo.24549236',
+            'publication_date': '2026/12/03',
+            'doi': '10.5281/zenodo.24771509',
             'pdf_url': origin + results_pdf,
         }
         metadata = ''.join(
@@ -186,7 +186,7 @@ def page(route, title, section, main, section_heading=None):
             'headline': paper_title if route == paper else 'ACO-LLM: evaluation results',
             'author': {'@id': person['@id'], 'name': person['name'], '@type': 'Person'},
             'url': f'{origin}/en{route}',
-            'sameAs': doi if route == paper else 'https://doi.org/10.5281/zenodo.24549236',
+            'sameAs': doi if route == paper else 'https://doi.org/10.5281/zenodo.24771509',
         }
         article['identifier'] = {'@type': 'PropertyValue', 'propertyID': 'DOI', 'value': article['sameAs'].removeprefix('https://doi.org/')}
         if route == paper:
@@ -435,7 +435,7 @@ def localize_pages():
                 abstract = f'<h2>{plain_heading}</h2><p>{plain_summary}</p><h2>{heading}</h2><p>{summary}</p>'
                 pdf_link = f'<p><a href="{escape(publication["pdf"], quote=True)}">{label} · v1.7</a></p>'
                 results_label = {'en': 'Read the separate empirical results paper on Zenodo', 'ar': 'اقرأ ورقة النتائج التجريبية المستقلة على Zenodo', 'fr': 'Lire la publication distincte des résultats empiriques sur Zenodo'}[lang]
-                results_link = f'<p><a href="https://doi.org/10.5281/zenodo.24549236">{results_label}</a></p>'
+                results_link = f'<p><a href="https://doi.org/10.5281/zenodo.24771509">{results_label}</a></p>'
                 body = body.replace('</div></main>', abstract + pdf_link + results_link + '</div></main>', 1)
             contact_label = {'en': 'Email', 'ar': 'راسلني', 'fr': 'Contact'}[lang]
             contact_link = f'<a href="mailto:hello@kasemadra.com">{contact_label}</a>'
@@ -493,7 +493,7 @@ def localize_pages():
                 }[lang]
                 works = (
                     (protocol_label, paper, publication['doi'], origin + publication['pdf']),
-                    (results_label, results.PATH, '10.5281/zenodo.24549236', origin + results_pdf),
+                    (results_label, results.PATH, '10.5281/zenodo.24771509', origin + results_pdf),
                 )
                 links = ''.join(
                     f'<li><a href="{locale_path(lang, route)}">{label}</a> · '
