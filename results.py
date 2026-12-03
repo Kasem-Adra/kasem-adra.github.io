@@ -108,6 +108,8 @@ VERIFICATION_EXAMPLE = {
     'fr': ('Exemple tiré d’une tâche en arabe', 'Après la correction d’un échec silencieux d’écriture, le fichier de la somme contenait 89 et celui du produit 1938. Les deux fichiers ont passé la vérification structurelle car ils contenaient des entiers. L’évaluateur indépendant a relevé un échec car le produit correct était 1908. L’écart de réussite compare les deux bras dans leur ensemble.'),
 }
 
+RESULTS_ABSTRACT = 'We evaluated Adaptive Cognitive Orchestration for Resource-Constrained Local Language Models (ACO-LLM) with a fixed local Gemma model on 96 held-out base tasks. The six-arm design comprised 8,064 episodes across Arabic and English, three repetitions, and clean, explicit-error, or silent no-op conditions where applicable. Against the fixed-route reference arm (B), the contract-routed policy with mandatory structural verification and bounded repair (D) improved independent scorer success by 20.83 percentage points under equal base-task weighting (95% stratified cluster-bootstrap interval 18.23 to 23.44). Under silent faults, D succeeded in 363/384 episodes and B in 0/384. The two routing-specific contrasts had intervals spanning zero. Across all episodes, D averaged 2.279 seconds and 49.83 generated tokens, compared with 2.096 seconds and 44.57 tokens for B. Structural verification accepted 198 episodes that failed the independent scorer across the gated arms. The results characterize performance on this benchmark with simulated tools and one local model.'
+
 def render(lang):
     t = T[lang]
     values = vals(lang)
@@ -130,8 +132,13 @@ def render(lang):
         unit = ' ' + t['pp'] if key in ('c1', 'c2') else ''
         rows += f'<tr><th scope="row">{label}</th><td>{b}</td><td>{d}</td><td>{delta}{unit}</td></tr>'
     limits = ''.join(f'<li>{item.format(**values)}</li>' for item in t['lim'])
+    heading = TITLE if lang == 'en' else t['h1']
+    author_and_abstract = (
+        f'<p>Kasem Adra</p><h2>Abstract</h2><p>{RESULTS_ABSTRACT}</p>'
+        if lang == 'en' else ''
+    )
     return (
-        f'<div class="subpage"><h1>{t["h1"]}</h1><p class="label">{t["badge"]}</p><p>{fmt("lead")}</p>'
+        f'<div class="subpage"><h1>{heading}</h1>{author_and_abstract}<p class="label">{t["badge"]}</p><p>{fmt("lead")}</p>'
         f'<h2>{t["summary_title"]}</h2><p>{fmt("summary")}</p>'
         f'<h2>{t["hmain"]}</h2><p>{fmt("main")}</p><p>{fmt("method")}</p>'
         f'<h2>{VERIFICATION_EXAMPLE[lang][0]}</h2><p>{VERIFICATION_EXAMPLE[lang][1]}</p>'

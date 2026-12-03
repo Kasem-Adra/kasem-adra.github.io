@@ -41,6 +41,7 @@ note = '/blog/checking-work/'
 article = '/blog/local-ai-agent-reliability/'
 logo = '/assets/kasem-calligraphy-transparent.png'
 paper_title = publication['title']
+protocol_abstract = 'This research protocol proposes Adaptive Cognitive Orchestration for Resource-Constrained Local Language Models (ACO-LLM), a controller that routes tasks between direct inference and bounded tool-assisted execution using a public task-contract flag. Adaptivity refers to evidence-triggered repair during execution; autonomous routing from natural language is not evaluated. The controller uses observable execution failures to trigger limited repair attempts and independently checks task outcomes against observable acceptance criteria. A prospective paired evaluation will compare the controller with a fixed-effort agent using the same quantized Gemma 4 12B IT QAT model and common execution budgets. Matched Arabic and English tasks and controlled tool fault injection will be used to assess task success as scored by the independent oracle, false completion claims, latency, token consumption, and peak memory use. The primary analysis will estimate the paired difference in task success rates as scored by the independent oracle, with uncertainty estimated by bootstrap resampling at the base-task level. The protocol distinguishes runtime evidence from a hidden scoring oracle, adds explicit treatment of silent tool faults, and specifies a prospective factorial comparison of routing and verification. No model evaluation episodes have been conducted under this protocol, and no empirical model results are reported. An accompanying executable finite-state prototype and provisional synthetic task generator provide software-level checks only.'
 posts = {}
 for path in sorted(Path('_posts').rglob('*.md')):
     fields, content = read_content(path)
@@ -418,6 +419,13 @@ def localize_pages():
                 }[lang]
                 body = body.replace('</div></main>', example + details + related + '</div></main>', 1)
             if path == paper:
+                if lang == 'en':
+                    scholarly_heading = (
+                        f'<h1>{escape(paper_title)}</h1><p>{escape(publication["author"])}</p>'
+                        f'<h2>Abstract</h2><p>{escape(protocol_abstract)}</p>'
+                    )
+                    body = body.replace('<h1>ACO‑LLM</h1>', scholarly_heading, 1)
+                    body = body.replace(f'<p lang="en" dir="ltr">{paper_title}</p>', '', 1)
                 label = {'en': 'Download PDF', 'ar': 'تحميل ملف PDF', 'fr': 'Télécharger le PDF'}[lang]
                 plain_heading, plain_summary, heading, summary = {
                     'en': ('In plain language', 'ACO-LLM is a method for making a local AI assistant check whether a task was actually completed instead of relying only on its own completion message. It defines when tools may be used, what evidence should be checked and how many repair attempts are allowed. This page describes the research plan; it does not itself report the experimental results.', 'Protocol summary', 'ACO‑LLM proposes a controller that uses a task contract to choose between direct inference and bounded tool use. Observable failures can trigger limited repair attempts. The evaluation compared it with the fixed-route reference arm with tool support using the same local model and execution budgets, on matched Arabic and English tasks with controlled tool failures. The protocol describes the study design. The evaluation results were published separately.'),
