@@ -11,6 +11,7 @@ LANGS = ("en", "ar", "fr")
 LINKEDIN = "https://www.linkedin.com/in/kasem-adra/"
 GITHUB = "https://github.com/Kasem-Adra"
 ORCID = "https://orcid.org/0009-0004-7615-4978"
+OPENALEX = "https://openalex.org/authors/A5164178028"
 PROTOCOL_DOI = "https://doi.org/10.5281/zenodo.24488951"
 RESULTS_DOI = "https://doi.org/10.5281/zenodo.24771509"
 ARCHIVE_ROUTE = "/archive/"
@@ -30,7 +31,7 @@ PERSON = {
         "value": "0009-0004-7615-4978",
         "url": ORCID
     },
-    "sameAs": [ORCID, GITHUB, LINKEDIN],
+    "sameAs": [ORCID, GITHUB, LINKEDIN, OPENALEX],
     "subjectOf": [
         {
             "@type": "ScholarlyArticle",
